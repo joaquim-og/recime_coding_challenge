@@ -1,0 +1,57 @@
+{
+  "recipes": [
+    {
+      "id": "r01",
+      "title": "Shakshuka",
+      "description": "Eggs in tomato sauce",
+      "servings": 2,
+      "imageUrl": "",
+      "dietaryAttributes": ["vegetarian", "keto", "gluten-free"],
+      "ingredients": [
+        { "name": "eggs", "quantity": "4" },
+        { "name": "chopped tomatoes", "quantity": "400 g" }
+      ],
+      "instructions": ["Simmer the sauce.", "Poach the eggs."],
+      "rating": 4.5
+    },
+    {
+      "id": "r02",
+      "title": "Garlic Lemon Roast Chicken",
+      "description": "Sunday roast",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r02.jpg",
+      "dietaryAttributes": ["gluten-free", "dairy-free"],
+      "ingredients": [
+        { "name": "whole chicken", "quantity": "1" },
+        { "name": "garlic cloves", "quantity": "6" },
+        { "name": "lemon", "quantity": "1" }
+      ],
+      "instructions": ["Roast until golden."]
+    },
+    {
+      "id": "r03",
+      "title": "Lentil Soup",
+      "description": "A warming bowl",
+      "servings": 2,
+      "dietaryAttributes": ["vegetarian", "vegan"],
+      "ingredients": [
+        { "name": "red lentils", "quantity": "200 g" },
+        { "name": "Garlic", "quantity": "2 cloves" },
+        { "name": "carrots", "quantity": "2" }
+      ],
+      "instructions": ["Simmer gently.", "Blend half."]
+    },
+    {
+      "id": "r04",
+      "title": "Bircher Muesli",
+      "description": "Creamy oats & Jalapeño jam",
+      "servings": 1,
+      "dietaryAttributes": ["vegetarian"],
+      "ingredients": [
+        { "name": "rolled oats", "quantity": "50 g" },
+        { "name": "peanuts", "quantity": "1 tbsp" }
+      ],
+      "instructions": ["Leave in the fridge overnight."]
+    }
+  ]
+}

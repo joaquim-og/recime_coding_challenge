@@ -1,0 +1,1220 @@
+{
+  "recipes": [
+    {
+      "id": "r01",
+      "title": "Garlic Lemon Roast Chicken",
+      "description": "A whole chicken roasted over lemon and garlic until the skin is crisp and the pan juices turn into a sharp, savoury gravy.",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r01.jpg",
+      "dietaryAttributes": [
+        "gluten-free",
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "whole chicken",
+          "quantity": "1.6 kg"
+        },
+        {
+          "name": "garlic",
+          "quantity": "1 bulb"
+        },
+        {
+          "name": "lemon",
+          "quantity": "2"
+        },
+        {
+          "name": "olive oil",
+          "quantity": "2 tbsp"
+        },
+        {
+          "name": "thyme",
+          "quantity": "6 sprigs"
+        },
+        {
+          "name": "sea salt",
+          "quantity": "2 tsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200°C. Pat the chicken dry and rub it with the oil and salt.",
+        "Halve the lemons and the garlic bulb. Put half of each inside the bird with the thyme and the rest around it in the tin.",
+        "Roast for 1 hour 20 minutes, basting twice, until the juices run clear.",
+        "Rest for 15 minutes, then squeeze the roasted lemon and soft cloves into the pan juices and spoon over the carved meat."
+      ]
+    },
+    {
+      "id": "r02",
+      "title": "Creamy Mushroom Risotto",
+      "description": "Slowly stirred arborio rice with browned mushrooms, finished with butter and plenty of grated hard cheese.",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r02.jpg",
+      "dietaryAttributes": [
+        "vegetarian",
+        "gluten-free"
+      ],
+      "ingredients": [
+        {
+          "name": "arborio rice",
+          "quantity": "300 g"
+        },
+        {
+          "name": "chestnut mushrooms",
+          "quantity": "400 g"
+        },
+        {
+          "name": "shallots",
+          "quantity": "2"
+        },
+        {
+          "name": "dry white wine",
+          "quantity": "125 ml"
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": "1 litre"
+        },
+        {
+          "name": "butter",
+          "quantity": "40 g"
+        },
+        {
+          "name": "vegetarian hard cheese",
+          "quantity": "60 g"
+        },
+        {
+          "name": "flat-leaf parsley",
+          "quantity": "a small handful"
+        }
+      ],
+      "instructions": [
+        "Keep the stock at a gentle simmer in a small pan.",
+        "Fry the sliced mushrooms in half the butter over a high heat until golden, then set aside.",
+        "Soften the chopped shallots in the same pan, add the rice and stir for 2 minutes until the grains look glassy.",
+        "Pour in the wine and let it bubble away. Add the stock a ladle at a time, stirring, for about 18 minutes.",
+        "Stir in the mushrooms, the remaining butter and the cheese. Cover for 2 minutes, then serve with parsley."
+      ]
+    },
+    {
+      "id": "r03",
+      "title": "Spinach and Cheddar Quiche",
+      "description": "A wholemeal pastry case filled with wilted spinach and a savoury custard, baked until the cheese bubbles and browns.",
+      "servings": 6,
+      "imageUrl": "file:///android_asset/images/r03.jpg",
+      "dietaryAttributes": [
+        "vegetarian"
+      ],
+      "ingredients": [
+        {
+          "name": "wholemeal shortcrust pastry",
+          "quantity": "320 g"
+        },
+        {
+          "name": "baby spinach",
+          "quantity": "250 g"
+        },
+        {
+          "name": "mature cheddar",
+          "quantity": "150 g"
+        },
+        {
+          "name": "eggs",
+          "quantity": "3"
+        },
+        {
+          "name": "double cream",
+          "quantity": "200 ml"
+        },
+        {
+          "name": "milk",
+          "quantity": "100 ml"
+        },
+        {
+          "name": "nutmeg",
+          "quantity": "a pinch"
+        }
+      ],
+      "instructions": [
+        "Line a 23 cm tart tin with the pastry, prick the base and chill for 20 minutes.",
+        "Bake blind at 190°C for 15 minutes, remove the paper and beans and bake 5 minutes more.",
+        "Wilt the spinach in a dry pan, squeeze out the water and chop it roughly.",
+        "Whisk the eggs, cream, milk and nutmeg. Scatter the spinach and most of the cheese into the case and pour over the custard.",
+        "Top with the remaining cheese and bake at 170°C for 30 minutes until just set. Cool for 10 minutes before slicing."
+      ]
+    },
+    {
+      "id": "r04",
+      "title": "Chickpea and Spinach Curry",
+      "description": "A quick tomato-based curry with warm spices, ready in the time it takes to cook the rice.",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r04.jpg",
+      "dietaryAttributes": [
+        "vegetarian",
+        "vegan",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "chickpeas",
+          "quantity": "2 x 400 g tins"
+        },
+        {
+          "name": "baby spinach",
+          "quantity": "200 g"
+        },
+        {
+          "name": "chopped tomatoes",
+          "quantity": "400 g tin"
+        },
+        {
+          "name": "onion",
+          "quantity": "1 large"
+        },
+        {
+          "name": "garlic",
+          "quantity": "3 cloves"
+        },
+        {
+          "name": "fresh ginger",
+          "quantity": "a thumb-sized piece"
+        },
+        {
+          "name": "ground cumin",
+          "quantity": "2 tsp"
+        },
+        {
+          "name": "ground coriander",
+          "quantity": "2 tsp"
+        },
+        {
+          "name": "turmeric",
+          "quantity": "1 tsp"
+        },
+        {
+          "name": "basmati rice",
+          "quantity": "280 g"
+        }
+      ],
+      "instructions": [
+        "Cook the rice according to the packet.",
+        "Soften the chopped onion in a little oil for 8 minutes. Add the grated garlic and ginger and cook for 1 minute.",
+        "Stir in the spices, then the tomatoes and drained chickpeas. Simmer for 15 minutes.",
+        "Fold in the spinach until wilted, season and serve over the rice."
+      ]
+    },
+    {
+      "id": "r05",
+      "title": "Peanut Soba Noodle Bowl with Edamame",
+      "description": "Cold buckwheat noodles, seared tofu and crisp vegetables in a lime and peanut dressing.",
+      "servings": 2,
+      "imageUrl": "file:///android_asset/images/r05.jpg",
+      "dietaryAttributes": [
+        "vegetarian",
+        "vegan",
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "soba noodles",
+          "quantity": "180 g"
+        },
+        {
+          "name": "firm tofu",
+          "quantity": "200 g"
+        },
+        {
+          "name": "edamame beans",
+          "quantity": "120 g"
+        },
+        {
+          "name": "red bell pepper",
+          "quantity": "1"
+        },
+        {
+          "name": "roasted peanuts",
+          "quantity": "50 g"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "2 tbsp"
+        },
+        {
+          "name": "lime",
+          "quantity": "1"
+        },
+        {
+          "name": "maple syrup",
+          "quantity": "1 tbsp"
+        },
+        {
+          "name": "chives",
+          "quantity": "a small bunch"
+        }
+      ],
+      "instructions": [
+        "Cook the noodles, adding the edamame for the last 2 minutes. Drain and rinse under cold water.",
+        "Blend the peanuts with the soy sauce, lime juice, maple syrup and 3 tablespoons of water until smooth.",
+        "Fry the sliced tofu and pepper in a hot pan until browned at the edges.",
+        "Toss the noodles with the dressing, divide between two bowls and top with the tofu, pepper, edamame and snipped chives."
+      ]
+    },
+    {
+      "id": "r06",
+      "title": "Bircher Muesli with Berries",
+      "description": "Soft, creamy oats with grated apple and a handful of fresh berries. Breakfast that makes itself.",
+      "servings": 1,
+      "imageUrl": "file:///android_asset/images/r06.jpg",
+      "dietaryAttributes": [
+        "vegetarian"
+      ],
+      "ingredients": [
+        {
+          "name": "rolled oats",
+          "quantity": "50 g"
+        },
+        {
+          "name": "apple",
+          "quantity": "1 small"
+        },
+        {
+          "name": "natural yoghurt",
+          "quantity": "100 g"
+        },
+        {
+          "name": "milk",
+          "quantity": "80 ml"
+        },
+        {
+          "name": "mixed berries",
+          "quantity": "80 g"
+        },
+        {
+          "name": "honey",
+          "quantity": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Grate the apple, skin and all, into a bowl or jar.",
+        "Stir in the oats, yoghurt and milk, cover and leave in the fridge overnight.",
+        "Loosen with a splash of milk and top with the berries and honey."
+      ]
+    },
+    {
+      "id": "r07",
+      "title": "Beef and Black Bean Chili",
+      "description": "A deep, smoky chili that tastes even better the next day, topped with pickled Jalapeño slices.",
+      "servings": 6,
+      "imageUrl": "file:///android_asset/images/r07.jpg",
+      "dietaryAttributes": [
+        "gluten-free",
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "beef mince",
+          "quantity": "750 g"
+        },
+        {
+          "name": "black beans",
+          "quantity": "2 x 400 g tins"
+        },
+        {
+          "name": "chopped tomatoes",
+          "quantity": "2 x 400 g tins"
+        },
+        {
+          "name": "onion",
+          "quantity": "2"
+        },
+        {
+          "name": "garlic",
+          "quantity": "4 cloves"
+        },
+        {
+          "name": "smoked paprika",
+          "quantity": "1 tbsp"
+        },
+        {
+          "name": "ground cumin",
+          "quantity": "1 tbsp"
+        },
+        {
+          "name": "chipotle paste",
+          "quantity": "2 tsp"
+        },
+        {
+          "name": "jalapeño",
+          "quantity": "2"
+        },
+        {
+          "name": "beef stock",
+          "quantity": "300 ml"
+        }
+      ],
+      "instructions": [
+        "Brown the mince in batches in a large casserole and set aside.",
+        "Soften the chopped onions for 10 minutes, then add the garlic, paprika, cumin and chipotle paste.",
+        "Return the beef with the tomatoes and stock. Simmer, half covered, for 1 hour.",
+        "Add the drained beans and cook for 20 minutes more.",
+        "Serve topped with sliced Jalapeño."
+      ]
+    },
+    {
+      "id": "r08",
+      "title": "Salmon with Crème Fraîche and Dill",
+      "description": "Pan-fried salmon with a two-minute sauce and new potatoes.",
+      "servings": 2,
+      "imageUrl": "file:///android_asset/images/r08.jpg",
+      "dietaryAttributes": [
+        "gluten-free"
+      ],
+      "ingredients": [
+        {
+          "name": "salmon fillets",
+          "quantity": "2"
+        },
+        {
+          "name": "crème fraîche",
+          "quantity": "100 g"
+        },
+        {
+          "name": "dill",
+          "quantity": "a small bunch"
+        },
+        {
+          "name": "lemon",
+          "quantity": "1/2"
+        },
+        {
+          "name": "new potatoes",
+          "quantity": "350 g"
+        },
+        {
+          "name": "capers",
+          "quantity": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Boil the potatoes for 15 minutes until tender.",
+        "Season the salmon and fry it skin-side down for 4 minutes. Turn and cook for 2 minutes more, then lift out.",
+        "Take the pan off the heat and stir in the crème fraîche, chopped dill, capers and a squeeze of lemon.",
+        "Spoon the sauce over the salmon and serve with the potatoes."
+      ]
+    },
+    {
+      "id": "r09",
+      "title": "Thai Peanut Chicken Satay",
+      "description": "Grilled chicken skewers with a warm, gently spiced peanut sauce for dipping.",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r09.jpg",
+      "dietaryAttributes": [
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "chicken thighs",
+          "quantity": "600 g"
+        },
+        {
+          "name": "roasted peanuts",
+          "quantity": "120 g"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "3 tbsp"
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves"
+        },
+        {
+          "name": "lime",
+          "quantity": "1"
+        },
+        {
+          "name": "brown sugar",
+          "quantity": "1 tbsp"
+        },
+        {
+          "name": "red curry paste",
+          "quantity": "1 tbsp"
+        },
+        {
+          "name": "cucumber",
+          "quantity": "1/2"
+        }
+      ],
+      "instructions": [
+        "Cut the chicken into strips and marinate with half the soy sauce, the crushed garlic and the sugar for 30 minutes.",
+        "Blend the peanuts with the curry paste, the remaining soy sauce, the lime juice and 100 ml of hot water.",
+        "Thread the chicken onto skewers and grill for 4 minutes on each side.",
+        "Warm the sauce in a small pan and serve with the skewers and sliced cucumber."
+      ]
+    },
+    {
+      "id": "r10",
+      "title": "Classic Margherita Pizza",
+      "description": "A thin, blistered base with tomato, mozzarella and basil. Nothing else needed.",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r10.jpg",
+      "dietaryAttributes": [
+        "vegetarian"
+      ],
+      "ingredients": [
+        {
+          "name": "strong white flour",
+          "quantity": "500 g"
+        },
+        {
+          "name": "dried yeast",
+          "quantity": "7 g"
+        },
+        {
+          "name": "tomato passata",
+          "quantity": "200 g"
+        },
+        {
+          "name": "mozzarella",
+          "quantity": "250 g"
+        },
+        {
+          "name": "basil",
+          "quantity": "a handful"
+        },
+        {
+          "name": "olive oil",
+          "quantity": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Mix the flour, yeast, a teaspoon of salt and 325 ml of warm water. Knead for 10 minutes until smooth.",
+        "Leave to rise for 1 hour, then divide into 4 balls and rest for 15 minutes.",
+        "Heat the oven and a baking tray as hot as they will go.",
+        "Stretch each ball thin, spread with passata, tear over the mozzarella and bake for 7 minutes.",
+        "Finish with basil and a little olive oil."
+      ]
+    },
+    {
+      "id": "r11",
+      "title": "Lentil and Vegetable Soup",
+      "description": "A thick, warming soup of red lentils and root vegetables, with cumin and a little chilli.",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r11.jpg",
+      "dietaryAttributes": [
+        "vegetarian",
+        "vegan",
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "red lentils",
+          "quantity": "200 g"
+        },
+        {
+          "name": "carrots",
+          "quantity": "3"
+        },
+        {
+          "name": "celery",
+          "quantity": "2 sticks"
+        },
+        {
+          "name": "onion",
+          "quantity": "1"
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves"
+        },
+        {
+          "name": "ground cumin",
+          "quantity": "1 tsp"
+        },
+        {
+          "name": "chilli flakes",
+          "quantity": "1/2 tsp"
+        },
+        {
+          "name": "vegetable stock",
+          "quantity": "1.2 litres"
+        },
+        {
+          "name": "crusty bread",
+          "quantity": "to serve"
+        }
+      ],
+      "instructions": [
+        "Soften the diced onion, carrots and celery in oil for 10 minutes.",
+        "Add the garlic, cumin and chilli flakes and stir for 1 minute.",
+        "Pour in the lentils and stock and simmer for 25 minutes until the lentils collapse.",
+        "Blend half the soup, stir it back in and serve with the bread."
+      ]
+    },
+    {
+      "id": "r12",
+      "title": "Shakshuka with Feta",
+      "description": "Eggs poached in a spiced pepper and tomato sauce, with salty feta crumbled over the top.",
+      "servings": 2,
+      "imageUrl": "file:///android_asset/images/r12.jpg",
+      "dietaryAttributes": [
+        "vegetarian",
+        "gluten-free"
+      ],
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "4"
+        },
+        {
+          "name": "chopped tomatoes",
+          "quantity": "400 g tin"
+        },
+        {
+          "name": "red bell pepper",
+          "quantity": "1"
+        },
+        {
+          "name": "onion",
+          "quantity": "1"
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves"
+        },
+        {
+          "name": "feta",
+          "quantity": "80 g"
+        },
+        {
+          "name": "sweet paprika",
+          "quantity": "1 tsp"
+        },
+        {
+          "name": "ground cumin",
+          "quantity": "1 tsp"
+        },
+        {
+          "name": "coriander leaves",
+          "quantity": "a handful"
+        }
+      ],
+      "instructions": [
+        "Soften the sliced onion and pepper in a wide frying pan for 10 minutes.",
+        "Add the garlic and spices, then the tomatoes. Simmer for 10 minutes until thick.",
+        "Make four dips in the sauce and crack an egg into each. Cover and cook for 6 minutes.",
+        "Crumble over the feta and scatter with coriander."
+      ]
+    },
+    {
+      "id": "r13",
+      "title": "Pork and Ginger Dumplings",
+      "description": "Hand-folded dumplings, steamed and then crisped on one side, with a sharp dipping sauce.",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r13.jpg",
+      "dietaryAttributes": [
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "dumpling wrappers",
+          "quantity": "32"
+        },
+        {
+          "name": "pork mince",
+          "quantity": "300 g"
+        },
+        {
+          "name": "fresh ginger",
+          "quantity": "a thumb-sized piece"
+        },
+        {
+          "name": "spring onions",
+          "quantity": "4"
+        },
+        {
+          "name": "napa cabbage",
+          "quantity": "150 g"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "3 tbsp"
+        },
+        {
+          "name": "sesame oil",
+          "quantity": "1 tsp"
+        },
+        {
+          "name": "rice vinegar",
+          "quantity": "2 tbsp"
+        }
+      ],
+      "instructions": [
+        "Finely shred the cabbage, salt it for 10 minutes and squeeze dry.",
+        "Mix the pork, cabbage, grated ginger, chopped spring onions, sesame oil and 1 tablespoon of soy sauce.",
+        "Put a teaspoon of filling on each wrapper, wet the edge and pleat to seal.",
+        "Fry the dumplings flat-side down for 2 minutes, add 100 ml of water, cover and steam for 6 minutes.",
+        "Uncover until the bases crisp again. Serve with the remaining soy sauce mixed with the vinegar."
+      ]
+    },
+    {
+      "id": "r14",
+      "title": "Slow-Roasted Lamb Shoulder with Rosemary and Garlic",
+      "description": "Five hours in a low oven turns a shoulder of lamb into meat you can pull apart with a spoon.",
+      "servings": 8,
+      "imageUrl": "file:///android_asset/images/r14.jpg",
+      "dietaryAttributes": [
+        "gluten-free",
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "lamb shoulder",
+          "quantity": "2.2 kg"
+        },
+        {
+          "name": "garlic",
+          "quantity": "1 bulb"
+        },
+        {
+          "name": "rosemary",
+          "quantity": "6 sprigs"
+        },
+        {
+          "name": "anchovy fillets",
+          "quantity": "6"
+        },
+        {
+          "name": "onion",
+          "quantity": "3"
+        },
+        {
+          "name": "red wine",
+          "quantity": "250 ml"
+        },
+        {
+          "name": "lamb stock",
+          "quantity": "300 ml"
+        }
+      ],
+      "instructions": [
+        "Cut slits all over the lamb and push in slivers of garlic, rosemary and pieces of anchovy.",
+        "Sit the lamb on the thickly sliced onions in a deep tin and pour in the wine and stock.",
+        "Cover tightly with foil and roast at 150°C for 4 and a half hours.",
+        "Uncover, turn the oven up to 200°C and roast for 30 minutes to brown.",
+        "Rest for 20 minutes, then shred the meat and serve with the strained pan juices."
+      ]
+    },
+    {
+      "id": "r15",
+      "title": "Vegetable Lasagne",
+      "description": "Layers of roasted vegetables, tomato sauce and béchamel under a golden crust.",
+      "servings": 6,
+      "imageUrl": "file:///android_asset/images/r15.jpg",
+      "dietaryAttributes": [
+        "vegetarian"
+      ],
+      "ingredients": [
+        {
+          "name": "lasagne sheets",
+          "quantity": "12"
+        },
+        {
+          "name": "aubergine",
+          "quantity": "1 large"
+        },
+        {
+          "name": "courgettes",
+          "quantity": "2"
+        },
+        {
+          "name": "red bell pepper",
+          "quantity": "2"
+        },
+        {
+          "name": "onion",
+          "quantity": "1"
+        },
+        {
+          "name": "garlic",
+          "quantity": "3 cloves"
+        },
+        {
+          "name": "chopped tomatoes",
+          "quantity": "2 x 400 g tins"
+        },
+        {
+          "name": "dried oregano",
+          "quantity": "2 tsp"
+        },
+        {
+          "name": "butter",
+          "quantity": "50 g"
+        },
+        {
+          "name": "plain flour",
+          "quantity": "50 g"
+        },
+        {
+          "name": "milk",
+          "quantity": "600 ml"
+        },
+        {
+          "name": "mozzarella",
+          "quantity": "125 g"
+        },
+        {
+          "name": "vegetarian hard cheese",
+          "quantity": "40 g"
+        },
+        {
+          "name": "basil",
+          "quantity": "a handful"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200°C. Cut the aubergine, courgettes and peppers into chunks.",
+        "Toss the vegetables with oil and salt and roast for 30 minutes, turning once.",
+        "Soften the chopped onion, add the garlic and oregano, then the tomatoes. Simmer for 20 minutes.",
+        "Stir the roasted vegetables and torn basil into the tomato sauce.",
+        "Melt the butter, stir in the flour and cook for 1 minute. Whisk in the milk gradually and simmer until thick.",
+        "Spread a third of the vegetable sauce in a baking dish, cover with pasta sheets and a little béchamel. Repeat twice.",
+        "Finish with the remaining béchamel, the torn mozzarella and the grated hard cheese.",
+        "Bake at 180°C for 40 minutes until bubbling and golden.",
+        "Leave to stand for 10 minutes before cutting."
+      ]
+    },
+    {
+      "id": "r16",
+      "title": "Garden Salad with Garlic Croutons",
+      "description": "Mixed leaves, cucumber and tomato with crunchy croutons and a mustard vinaigrette.",
+      "servings": 2,
+      "imageUrl": "file:///android_asset/images/r16.jpg",
+      "dietaryAttributes": [
+        "vegetarian",
+        "vegan",
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "mixed salad leaves",
+          "quantity": "120 g"
+        },
+        {
+          "name": "cucumber",
+          "quantity": "1/2"
+        },
+        {
+          "name": "cherry tomatoes",
+          "quantity": "150 g"
+        },
+        {
+          "name": "red onion",
+          "quantity": "1/2"
+        },
+        {
+          "name": "sourdough bread",
+          "quantity": "2 slices"
+        },
+        {
+          "name": "garlic",
+          "quantity": "1 clove"
+        },
+        {
+          "name": "olive oil",
+          "quantity": "4 tbsp"
+        },
+        {
+          "name": "red wine vinegar",
+          "quantity": "1 tbsp"
+        },
+        {
+          "name": "Dijon mustard",
+          "quantity": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Tear the bread into pieces, toss with half the oil and the crushed garlic and bake at 190°C for 10 minutes.",
+        "Shave the cucumber into ribbons, halve the tomatoes and slice the onion thinly.",
+        "Whisk the remaining oil with the vinegar and mustard.",
+        "Toss the leaves and vegetables with the dressing and top with the croutons."
+      ]
+    },
+    {
+      "id": "r17",
+      "title": "Banana Bread with Walnuts",
+      "description": "A moist loaf that uses up the blackest bananas in the bowl.",
+      "servings": 8,
+      "imageUrl": "file:///android_asset/images/r17.jpg",
+      "dietaryAttributes": [
+        "vegetarian"
+      ],
+      "ingredients": [
+        {
+          "name": "ripe bananas",
+          "quantity": "3"
+        },
+        {
+          "name": "self-raising flour",
+          "quantity": "225 g"
+        },
+        {
+          "name": "butter",
+          "quantity": "100 g"
+        },
+        {
+          "name": "light brown sugar",
+          "quantity": "150 g"
+        },
+        {
+          "name": "eggs",
+          "quantity": "2"
+        },
+        {
+          "name": "walnuts",
+          "quantity": "80 g"
+        },
+        {
+          "name": "ground cinnamon",
+          "quantity": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 170°C and line a 900 g loaf tin.",
+        "Beat the soft butter with the sugar, then beat in the eggs and mashed bananas.",
+        "Fold in the flour, cinnamon and most of the chopped walnuts.",
+        "Scrape into the tin, scatter with the remaining walnuts and bake for 55 minutes.",
+        "Cool in the tin for 10 minutes, then turn out onto a rack."
+      ]
+    },
+    {
+      "id": "r18",
+      "title": "Avocado Toast with Chilli",
+      "description": "Ripe avocado crushed onto hot sourdough with lemon and a pinch of chilli.",
+      "servings": 1,
+      "imageUrl": "file:///android_asset/images/r18.jpg",
+      "dietaryAttributes": [
+        "vegetarian",
+        "vegan",
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "sourdough bread",
+          "quantity": "1 thick slice"
+        },
+        {
+          "name": "avocado",
+          "quantity": "1"
+        },
+        {
+          "name": "lemon",
+          "quantity": "1/4"
+        },
+        {
+          "name": "chilli flakes",
+          "quantity": "a pinch"
+        },
+        {
+          "name": "olive oil",
+          "quantity": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Toast the bread well.",
+        "Crush the avocado with the lemon juice and a pinch of salt, leaving it chunky.",
+        "Pile onto the toast and finish with the chilli flakes and oil."
+      ]
+    },
+    {
+      "id": "r19",
+      "title": "Fish Tacos with Lime Slaw",
+      "description": "Spiced white fish in warm corn tortillas with a crunchy, sharp cabbage slaw.",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r19.jpg",
+      "dietaryAttributes": [
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "white fish fillets",
+          "quantity": "500 g"
+        },
+        {
+          "name": "corn tortillas",
+          "quantity": "8"
+        },
+        {
+          "name": "red cabbage",
+          "quantity": "1/4"
+        },
+        {
+          "name": "lime",
+          "quantity": "2"
+        },
+        {
+          "name": "coriander leaves",
+          "quantity": "a small bunch"
+        },
+        {
+          "name": "smoked paprika",
+          "quantity": "1 tsp"
+        },
+        {
+          "name": "ground cumin",
+          "quantity": "1 tsp"
+        },
+        {
+          "name": "avocado",
+          "quantity": "1"
+        }
+      ],
+      "instructions": [
+        "Shred the cabbage finely and toss with the juice of one lime, the chopped coriander and a pinch of salt.",
+        "Rub the fish with the paprika and cumin and fry for 3 minutes on each side.",
+        "Warm the tortillas in a dry pan.",
+        "Flake the fish into the tortillas and top with the slaw, sliced avocado and lime wedges."
+      ]
+    },
+    {
+      "id": "r20",
+      "title": "Satay Tofu Stir-Fry",
+      "description": "Crisp tofu and green vegetables in a quick peanut sauce, served over rice.",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r20.jpg",
+      "dietaryAttributes": [
+        "vegetarian",
+        "vegan",
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "firm tofu",
+          "quantity": "400 g"
+        },
+        {
+          "name": "roasted peanuts",
+          "quantity": "80 g"
+        },
+        {
+          "name": "broccoli",
+          "quantity": "1 head"
+        },
+        {
+          "name": "sugar snap peas",
+          "quantity": "150 g"
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves"
+        },
+        {
+          "name": "fresh ginger",
+          "quantity": "a thumb-sized piece"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "3 tbsp"
+        },
+        {
+          "name": "lime",
+          "quantity": "1"
+        },
+        {
+          "name": "jasmine rice",
+          "quantity": "280 g"
+        }
+      ],
+      "instructions": [
+        "Cook the rice. Press the tofu dry and cut it into cubes.",
+        "Blend the peanuts with the soy sauce, lime juice and 120 ml of water.",
+        "Fry the tofu in a hot wok until golden on all sides, then lift out.",
+        "Stir-fry the broccoli and sugar snaps with the garlic and ginger for 4 minutes.",
+        "Return the tofu, pour in the sauce and toss for 1 minute. Serve over the rice."
+      ]
+    },
+    {
+      "id": "r21",
+      "title": "Greek Salad",
+      "description": "Chunky tomato, cucumber and olives under a slab of feta, dressed with oregano and good oil.",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r21.jpg",
+      "dietaryAttributes": [
+        "vegetarian",
+        "gluten-free"
+      ],
+      "ingredients": [
+        {
+          "name": "tomatoes",
+          "quantity": "4 large"
+        },
+        {
+          "name": "cucumber",
+          "quantity": "1"
+        },
+        {
+          "name": "red onion",
+          "quantity": "1/2"
+        },
+        {
+          "name": "kalamata olives",
+          "quantity": "100 g"
+        },
+        {
+          "name": "feta",
+          "quantity": "200 g"
+        },
+        {
+          "name": "dried oregano",
+          "quantity": "1 tsp"
+        },
+        {
+          "name": "olive oil",
+          "quantity": "4 tbsp"
+        },
+        {
+          "name": "red wine vinegar",
+          "quantity": "1 tbsp"
+        }
+      ],
+      "instructions": [
+        "Cut the tomatoes and cucumber into large chunks and slice the onion thinly.",
+        "Toss with the olives, oil and vinegar and season lightly.",
+        "Lay the feta on top and sprinkle with the oregano."
+      ]
+    },
+    {
+      "id": "r22",
+      "title": "Mushroom and Spinach Omelette",
+      "description": "A soft, folded omelette with buttery mushrooms. Ten minutes from fridge to plate.",
+      "servings": 1,
+      "imageUrl": "file:///android_asset/images/r22.jpg",
+      "dietaryAttributes": [
+        "vegetarian",
+        "gluten-free"
+      ],
+      "ingredients": [
+        {
+          "name": "eggs",
+          "quantity": "3"
+        },
+        {
+          "name": "chestnut mushrooms",
+          "quantity": "100 g"
+        },
+        {
+          "name": "baby spinach",
+          "quantity": "50 g"
+        },
+        {
+          "name": "butter",
+          "quantity": "15 g"
+        },
+        {
+          "name": "chives",
+          "quantity": "a few"
+        }
+      ],
+      "instructions": [
+        "Fry the sliced mushrooms in half the butter until golden, add the spinach to wilt, then tip onto a plate.",
+        "Beat the eggs with a pinch of salt. Melt the remaining butter and pour in the eggs.",
+        "Stir gently until almost set, spoon the filling over one half and fold.",
+        "Slide onto a plate and snip over the chives."
+      ]
+    },
+    {
+      "id": "r23",
+      "title": "Chicken Fried Rice",
+      "description": "The best use for yesterday's rice: fast, hot and full of flavour.",
+      "servings": 4,
+      "imageUrl": "file:///android_asset/images/r23.jpg",
+      "dietaryAttributes": [
+        "dairy-free"
+      ],
+      "ingredients": [
+        {
+          "name": "cooked jasmine rice",
+          "quantity": "600 g"
+        },
+        {
+          "name": "chicken breast",
+          "quantity": "300 g"
+        },
+        {
+          "name": "eggs",
+          "quantity": "2"
+        },
+        {
+          "name": "frozen peas",
+          "quantity": "120 g"
+        },
+        {
+          "name": "spring onions",
+          "quantity": "4"
+        },
+        {
+          "name": "garlic",
+          "quantity": "2 cloves"
+        },
+        {
+          "name": "soy sauce",
+          "quantity": "3 tbsp"
+        },
+        {
+          "name": "sesame oil",
+          "quantity": "1 tsp"
+        }
+      ],
+      "instructions": [
+        "Stir-fry the diced chicken in a very hot wok for 4 minutes, then lift out.",
+        "Scramble the beaten eggs in the wok and break them into pieces.",
+        "Add the garlic, the rice and the peas and toss for 3 minutes until the rice is hot.",
+        "Return the chicken with the soy sauce, sesame oil and sliced spring onions and toss once more."
+      ]
+    },
+    {
+      "id": "r24",
+      "title": "Baked Cod with Herb Crust",
+      "description": "Thick cod fillets under a crisp crumb of parsley, lemon zest and garlic.",
+      "servings": 2,
+      "imageUrl": "file:///android_asset/images/r24.jpg",
+      "dietaryAttributes": [],
+      "ingredients": [
+        {
+          "name": "cod fillets",
+          "quantity": "2"
+        },
+        {
+          "name": "breadcrumbs",
+          "quantity": "40 g"
+        },
+        {
+          "name": "flat-leaf parsley",
+          "quantity": "a small bunch"
+        },
+        {
+          "name": "lemon",
+          "quantity": "1"
+        },
+        {
+          "name": "garlic",
+          "quantity": "1 clove"
+        },
+        {
+          "name": "butter",
+          "quantity": "25 g"
+        },
+        {
+          "name": "green beans",
+          "quantity": "200 g"
+        }
+      ],
+      "instructions": [
+        "Heat the oven to 200°C. Mix the breadcrumbs with the chopped parsley, lemon zest, crushed garlic and melted butter.",
+        "Press the crumb onto the cod and bake for 12 minutes.",
+        "Boil the green beans for 4 minutes.",
+        "Serve the cod with the beans and lemon wedges."
+      ]
+    }
+  ]
+}

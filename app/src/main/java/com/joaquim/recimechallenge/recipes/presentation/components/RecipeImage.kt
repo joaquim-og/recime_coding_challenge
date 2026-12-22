@@ -1,4 +1,4 @@
-package com.joaquim.recimechallenge.core.designsystem.components
+package com.joaquim.recimechallenge.recipes.presentation.components
 
 import android.animation.ValueAnimator
 import androidx.compose.foundation.background

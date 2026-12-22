@@ -12,7 +12,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import com.joaquim.recimechallenge.core.designsystem.components.RecipeImage
 import com.joaquim.recimechallenge.core.designsystem.preview.ComponentPreviews
 import com.joaquim.recimechallenge.core.designsystem.theme.SpacingMedium
 import com.joaquim.recimechallenge.core.designsystem.theme.SpacingSmall

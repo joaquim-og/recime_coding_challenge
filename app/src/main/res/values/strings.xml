@@ -1,3 +1,21 @@
 <resources>
     <string name="app_name">Recipe Box</string>
+
+    <string name="action_try_again">Try again</string>
+    <string name="error_no_connection_title">No connection</string>
+    <string name="error_no_connection_body">Check your internet connection and try again.</string>
+    <string name="error_bad_request_body">Something in your filters didn\'t work. Clear them and try again.</string>
+    <string name="error_server_body">Something went wrong on our side. Try again in a moment.</string>
+    <string name="error_serialization_body">We got a response we couldn\'t read. Try again in a moment.</string>
+
+    <string name="recipes_loading">Loading recipes</string>
+    <string name="recipes_error_title">Couldn\'t load recipes</string>
+    <string name="recipes_empty_title">No recipes yet</string>
+    <string name="recipes_empty_body">Recipes will show up here once they\'re added.</string>
+
+    <string name="recipe_serves">Serves %d</string>
+    <string name="dietary_vegetarian">Vegetarian</string>
+    <string name="dietary_vegan">Vegan</string>
+    <string name="dietary_gluten_free">Gluten-free</string>
+    <string name="dietary_dairy_free">Dairy-free</string>
 </resources>

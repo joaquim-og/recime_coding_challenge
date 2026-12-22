@@ -2,6 +2,7 @@
     <string name="app_name">Recipe Box</string>
 
     <string name="action_try_again">Try again</string>
+    <string name="action_back">Back</string>
     <string name="error_no_connection_title">No connection</string>
     <string name="error_no_connection_body">Check your internet connection and try again.</string>
     <string name="error_bad_request_body">Something in your filters didn\'t work. Clear them and try again.</string>
@@ -48,9 +49,21 @@
     <string name="filters_show_recipes">Show recipes</string>
     <string name="filters_no_results">No matching recipes</string>
 
+    <string name="recipe_open">Open recipe</string>
     <string name="recipe_serves">Serves %d</string>
     <string name="dietary_vegetarian">Vegetarian</string>
     <string name="dietary_vegan">Vegan</string>
     <string name="dietary_gluten_free">Gluten-free</string>
     <string name="dietary_dairy_free">Dairy-free</string>
+
+    <string name="recipe_loading">Loading recipe</string>
+    <string name="recipe_error_title">Couldn\'t load this recipe</string>
+    <string name="recipe_not_found_body">This recipe isn\'t available anymore.</string>
+    <string name="recipe_photo_description">Photo of %s</string>
+    <string name="recipe_ingredients">Ingredients</string>
+    <string name="recipe_ingredient_line">%1$s %2$s</string>
+    <string name="recipe_instructions">Instructions</string>
+    <string name="recipe_step">%1$d. %2$s</string>
+    <string name="recipe_select_title">Select a recipe</string>
+    <string name="recipe_select_body">Its ingredients and steps will show here.</string>
 </resources>

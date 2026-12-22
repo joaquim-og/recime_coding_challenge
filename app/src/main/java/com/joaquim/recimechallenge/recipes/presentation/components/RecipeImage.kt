@@ -7,6 +7,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -29,6 +33,7 @@ fun RecipeImage(
     contentDescription: String?,
     modifier: Modifier = Modifier,
 ) {
+    var hasFailed by remember(url) { mutableStateOf(false) }
     Box(
         modifier = modifier.background(MaterialTheme.colorScheme.surfaceVariant),
         contentAlignment = Alignment.Center,
@@ -45,8 +50,9 @@ fun RecipeImage(
                 .data(url)
                 .apply { if (ValueAnimator.areAnimatorsEnabled()) crossfade(MOTION_DURATION_SHORT_MILLIS) }
                 .build(),
-            contentDescription = contentDescription,
+            contentDescription = contentDescription.takeUnless { hasFailed },
             modifier = Modifier.matchParentSize(),
+            onError = { hasFailed = true },
             contentScale = ContentScale.Crop,
         )
     }

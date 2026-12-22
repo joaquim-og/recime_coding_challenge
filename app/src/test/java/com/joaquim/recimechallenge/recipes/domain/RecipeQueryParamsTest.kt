@@ -6,7 +6,6 @@ import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
 import assertk.assertions.isNull
 import com.joaquim.recimechallenge.testdata.BLANK
-import com.joaquim.recimechallenge.testdata.EMPTY
 import com.joaquim.recimechallenge.testdata.garlic
 import com.joaquim.recimechallenge.testdata.invalidServingsValues
 import com.joaquim.recimechallenge.testdata.invalidVegetarianValues
@@ -18,6 +17,7 @@ import com.joaquim.recimechallenge.testdata.peanuts
 import com.joaquim.recimechallenge.testdata.roastChicken
 import com.joaquim.recimechallenge.testdata.unknownParameter
 import com.joaquim.recimechallenge.testdata.wholeChicken
+import com.joaquim.recimechallenge.testutil.grouped
 import org.junit.Test
 
 class RecipeQueryParamsTest {
@@ -64,7 +64,7 @@ class RecipeQueryParamsTest {
             parseRecipeQuery(
                 mapOf(
                     TEXT_PARAM to listOf(lentilSoup.title.padded()),
-                    INCLUDE_PARAM to listOf(garlic.name.padded(), garlic.name.lowercase(), EMPTY),
+                    INCLUDE_PARAM to listOf(garlic.name.padded(), garlic.name.lowercase(), ""),
                     EXCLUDE_PARAM to listOf(BLANK, peanuts.name, peanuts.name.uppercase()),
                 ),
             )
@@ -90,6 +90,4 @@ class RecipeQueryParamsTest {
 
         assertThat(query).isEqualTo(RecipeQuery(minServings = servings))
     }
-
-    private fun List<Pair<String, String>>.grouped(): Map<String, List<String>> = groupBy({ it.first }, { it.second })
 }

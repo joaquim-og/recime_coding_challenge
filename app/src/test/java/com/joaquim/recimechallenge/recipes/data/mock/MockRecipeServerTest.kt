@@ -4,16 +4,12 @@ import assertk.assertThat
 import assertk.assertions.containsExactly
 import assertk.assertions.isEmpty
 import assertk.assertions.isEqualTo
-import com.joaquim.recimechallenge.core.data.AssetReader
-import com.joaquim.recimechallenge.core.data.buildHttpClient
 import com.joaquim.recimechallenge.recipes.data.RECIPES_PATH
 import com.joaquim.recimechallenge.recipes.data.RecipeDto
-import com.joaquim.recimechallenge.recipes.data.RecipesResponseDto
 import com.joaquim.recimechallenge.recipes.data.SEARCH_PATH
 import com.joaquim.recimechallenge.recipes.data.toRecipe
 import com.joaquim.recimechallenge.recipes.domain.EXCLUDE_PARAM
 import com.joaquim.recimechallenge.recipes.domain.INCLUDE_PARAM
-import com.joaquim.recimechallenge.recipes.domain.Recipe
 import com.joaquim.recimechallenge.recipes.domain.SERVINGS_PARAM
 import com.joaquim.recimechallenge.recipes.domain.TEXT_PARAM
 import com.joaquim.recimechallenge.recipes.domain.VEGETARIAN_PARAM
@@ -31,20 +27,20 @@ import com.joaquim.recimechallenge.testdata.shakshuka
 import com.joaquim.recimechallenge.testdata.testCatalogJson
 import com.joaquim.recimechallenge.testdata.testRecipes
 import com.joaquim.recimechallenge.testdata.unknownParameter
-import io.ktor.client.HttpClient
+import com.joaquim.recimechallenge.testutil.getPath
+import com.joaquim.recimechallenge.testutil.mockServerClient
+import com.joaquim.recimechallenge.testutil.recipes
+import com.joaquim.recimechallenge.testutil.search
 import io.ktor.client.call.body
-import io.ktor.client.request.get
-import io.ktor.client.statement.HttpResponse
 import io.ktor.http.ContentType
 import io.ktor.http.HttpStatusCode
-import io.ktor.http.appendPathSegments
 import io.ktor.http.contentType
 import kotlinx.coroutines.test.runTest
 import kotlinx.io.IOException
 import org.junit.Test
 
 class MockRecipeServerTest {
-    private val client = client { testCatalogJson }
+    private val client = mockServerClient { testCatalogJson }
 
     @Test
     fun `search without parameters returns the catalog in file order as JSON`() = runTest {
@@ -121,14 +117,14 @@ class MockRecipeServerTest {
 
     @Test
     fun `unreadable catalog answers 500`() = runTest {
-        val unreadable = client { throw IOException() }
+        val unreadable = mockServerClient { throw IOException() }
 
         assertThat(unreadable.search().status).isEqualTo(HttpStatusCode.InternalServerError)
     }
 
     @Test
     fun `malformed catalog answers 500`() = runTest {
-        val malformed = client { readTestResource(MALFORMED_JSON) }
+        val malformed = mockServerClient { readTestResource(MALFORMED_JSON) }
 
         assertThat(malformed.search().status).isEqualTo(HttpStatusCode.InternalServerError)
     }
@@ -137,7 +133,7 @@ class MockRecipeServerTest {
     fun `catalog is read once across requests`() = runTest {
         var reads = 0
         val counting =
-            client {
+            mockServerClient {
                 reads++
                 testCatalogJson
             }
@@ -147,17 +143,4 @@ class MockRecipeServerTest {
 
         assertThat(reads).isEqualTo(1)
     }
-
-    private fun client(assets: AssetReader): HttpClient = buildHttpClient(buildMockRecipeEngine(assets, latencyMillis = 0))
-
-    private suspend fun HttpClient.search(vararg parameters: Pair<String, String>): HttpResponse = get {
-        url {
-            appendPathSegments(RECIPES_PATH, SEARCH_PATH)
-            parameters.forEach { (name, value) -> this.parameters.append(name, value) }
-        }
-    }
-
-    private suspend fun HttpClient.getPath(vararg segments: String): HttpResponse = get { url { appendPathSegments(*segments) } }
-
-    private suspend fun HttpResponse.recipes(): List<Recipe> = body<RecipesResponseDto>().recipes.map { it.toRecipe() }
 }

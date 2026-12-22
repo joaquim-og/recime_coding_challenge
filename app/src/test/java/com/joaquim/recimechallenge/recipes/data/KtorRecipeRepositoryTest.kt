@@ -4,8 +4,6 @@ import assertk.assertThat
 import assertk.assertions.containsExactly
 import assertk.assertions.isEqualTo
 import assertk.assertions.isNull
-import com.joaquim.recimechallenge.core.data.AppJson
-import com.joaquim.recimechallenge.core.data.buildHttpClient
 import com.joaquim.recimechallenge.core.domain.DataError
 import com.joaquim.recimechallenge.core.domain.Result
 import com.joaquim.recimechallenge.recipes.domain.INCLUDE_PARAM
@@ -21,17 +19,12 @@ import com.joaquim.recimechallenge.testdata.shakshuka
 import com.joaquim.recimechallenge.testdata.testCatalogJson
 import com.joaquim.recimechallenge.testdata.testRecipes
 import com.joaquim.recimechallenge.testdata.wholeChicken
-import io.ktor.client.engine.mock.MockEngine
-import io.ktor.client.engine.mock.MockRequestHandleScope
-import io.ktor.client.engine.mock.MockRequestHandler
-import io.ktor.client.engine.mock.respond
+import com.joaquim.recimechallenge.testdata.wireJson
+import com.joaquim.recimechallenge.testutil.recipeRepository
+import com.joaquim.recimechallenge.testutil.respondJson
 import io.ktor.client.engine.mock.respondError
 import io.ktor.client.request.HttpRequestData
-import io.ktor.client.request.HttpResponseData
-import io.ktor.http.ContentType
-import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
-import io.ktor.http.headersOf
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.cancelAndJoin
@@ -43,14 +36,14 @@ import org.junit.Test
 class KtorRecipeRepositoryTest {
     @Test
     fun `search maps the response to domain, dropping unknown dietary values and fields`() = runTest {
-        val repository = repository { respondJson(testCatalogJson) }
+        val repository = recipeRepository { respondJson(testCatalogJson) }
 
         assertThat(repository.search(RecipeQuery())).isEqualTo(Result.Success(testRecipes))
     }
 
     @Test
     fun `getRecipe maps the response to domain`() = runTest {
-        val repository = repository { respondJson(wireJson(shakshuka)) }
+        val repository = recipeRepository { respondJson(wireJson(shakshuka)) }
 
         assertThat(repository.getRecipe(shakshuka.id)).isEqualTo(Result.Success(shakshuka))
     }
@@ -60,7 +53,7 @@ class KtorRecipeRepositoryTest {
         val query = RecipeQuery(vegetarian = true, includeIngredients = listOf(garlic.name, wholeChicken.name))
         lateinit var request: HttpRequestData
         val repository =
-            repository {
+            recipeRepository {
                 request = it
                 respondJson(testCatalogJson)
             }
@@ -76,7 +69,7 @@ class KtorRecipeRepositoryTest {
     fun `getRecipe keeps an id with a slash in one path segment`() = runTest {
         lateinit var request: HttpRequestData
         val repository =
-            repository {
+            recipeRepository {
                 request = it
                 respondJson(wireJson(shakshuka))
             }
@@ -98,7 +91,7 @@ class KtorRecipeRepositoryTest {
             )
 
         expected.forEach { (status, error) ->
-            val repository = repository { respondError(status) }
+            val repository = recipeRepository { respondError(status) }
 
             assertThat(repository.search(RecipeQuery()), status.toString()).isEqualTo(Result.Error(error))
             assertThat(repository.getRecipe(shakshuka.id), status.toString()).isEqualTo(Result.Error(error))
@@ -108,7 +101,7 @@ class KtorRecipeRepositoryTest {
     @Test
     fun `malformed or incomplete JSON maps to SERIALIZATION`() = runTest {
         listOf(MALFORMED_JSON, INCOMPLETE_CATALOG_JSON).forEach { resource ->
-            val repository = repository { respondJson(readTestResource(resource)) }
+            val repository = recipeRepository { respondJson(readTestResource(resource)) }
 
             assertThat(repository.search(RecipeQuery()), resource).isEqualTo(Result.Error(DataError.Network.SERIALIZATION))
         }
@@ -116,14 +109,14 @@ class KtorRecipeRepositoryTest {
 
     @Test
     fun `an IO failure maps to NO_CONNECTION`() = runTest {
-        val repository = repository { throw IOException() }
+        val repository = recipeRepository { throw IOException() }
 
         assertThat(repository.search(RecipeQuery())).isEqualTo(Result.Error(DataError.Network.NO_CONNECTION))
     }
 
     @Test
     fun `any other failure maps to UNKNOWN`() = runTest {
-        val repository = repository { throw IllegalStateException() }
+        val repository = recipeRepository { throw IllegalStateException() }
 
         assertThat(repository.getRecipe(shakshuka.id)).isEqualTo(Result.Error(DataError.Network.UNKNOWN))
     }
@@ -132,7 +125,7 @@ class KtorRecipeRepositoryTest {
     fun `cancellation propagates instead of becoming a Result`() = runTest {
         val requestStarted = CompletableDeferred<Unit>()
         val repository =
-            repository {
+            recipeRepository {
                 requestStarted.complete(Unit)
                 awaitCancellation()
             }
@@ -144,13 +137,4 @@ class KtorRecipeRepositoryTest {
 
         assertThat(result).isNull()
     }
-
-    private fun repository(handler: MockRequestHandler) = KtorRecipeRepository(buildHttpClient(MockEngine(handler)))
-
-    private fun wireJson(recipe: Recipe): String {
-        val catalog = AppJson.decodeFromString<RecipesResponseDto>(testCatalogJson)
-        return AppJson.encodeToString(catalog.recipes.first { it.id == recipe.id })
-    }
-
-    private fun MockRequestHandleScope.respondJson(body: String): HttpResponseData = respond(body, HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, ContentType.Application.Json.toString()))
 }

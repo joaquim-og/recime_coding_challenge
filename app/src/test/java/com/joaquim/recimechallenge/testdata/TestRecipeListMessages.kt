@@ -11,6 +11,13 @@ val emptyCatalogMessageUi = MessageUi<RecipeListAction>(
     body = UiText.StringResource(R.string.recipes_empty_body),
 )
 
+val noResultsMessageUi = MessageUi<RecipeListAction>(
+    title = UiText.StringResource(R.string.recipes_no_results_title),
+    body = UiText.StringResource(R.string.recipes_no_results_body),
+    actionLabel = UiText.StringResource(R.string.action_clear_filters),
+    action = RecipeListAction.OnClearAll,
+)
+
 val serverErrorMessageUi = recipeListRetryMessage(R.string.recipes_error_title, R.string.error_server_body)
 
 val noConnectionMessageUi = recipeListRetryMessage(R.string.error_no_connection_title, R.string.error_no_connection_body)

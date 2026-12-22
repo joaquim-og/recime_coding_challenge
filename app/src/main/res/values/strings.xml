@@ -13,6 +13,41 @@
     <string name="recipes_empty_title">No recipes yet</string>
     <string name="recipes_empty_body">Recipes will show up here once they\'re added.</string>
 
+    <string name="recipes_no_results_title">No recipes match</string>
+    <string name="recipes_no_results_body">Try a different search or remove a filter.</string>
+    <string name="action_clear_filters">Clear filters</string>
+    <plurals name="recipes_count">
+        <item quantity="one">%d recipe</item>
+        <item quantity="other">%d recipes</item>
+    </plurals>
+
+    <string name="search_placeholder">Search recipes</string>
+    <string name="search_clear">Clear search</string>
+
+    <string name="filters_title">Filters</string>
+    <string name="filters_title_with_count">Filters (%d)</string>
+    <string name="filter_serves_at_least">Serves %d+</string>
+    <string name="filter_with">With %s</string>
+    <string name="filter_without">Without %s</string>
+    <string name="filter_remove">Remove filter: %s</string>
+    <string name="filter_vegetarian_only">Vegetarian only</string>
+    <string name="filter_servings">Servings</string>
+    <string name="filter_servings_any">Any</string>
+    <string name="filter_servings_at_least">%d+</string>
+    <string name="filter_include_label">Must include</string>
+    <string name="filter_include_placeholder">e.g. garlic</string>
+    <string name="filter_exclude_label">Must not include</string>
+    <string name="filter_exclude_placeholder">e.g. peanuts</string>
+    <string name="filter_add_ingredient">Add ingredient</string>
+    <string name="filter_remove_term">Remove %s</string>
+    <string name="filters_clear_all">Clear all</string>
+    <plurals name="filters_show_results">
+        <item quantity="one">Show %d recipe</item>
+        <item quantity="other">Show %d recipes</item>
+    </plurals>
+    <string name="filters_show_recipes">Show recipes</string>
+    <string name="filters_no_results">No matching recipes</string>
+
     <string name="recipe_serves">Serves %d</string>
     <string name="dietary_vegetarian">Vegetarian</string>
     <string name="dietary_vegan">Vegan</string>

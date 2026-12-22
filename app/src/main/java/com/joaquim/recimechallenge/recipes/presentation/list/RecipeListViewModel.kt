@@ -1,37 +1,48 @@
 package com.joaquim.recimechallenge.recipes.presentation.list
 
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.joaquim.recimechallenge.R
-import com.joaquim.recimechallenge.core.domain.DataError
+import com.joaquim.recimechallenge.core.data.AppJson
 import com.joaquim.recimechallenge.core.domain.Result
-import com.joaquim.recimechallenge.core.presentation.MessageUi
 import com.joaquim.recimechallenge.core.presentation.SUBSCRIPTION_TIMEOUT_MILLIS
-import com.joaquim.recimechallenge.core.presentation.UiText
-import com.joaquim.recimechallenge.core.presentation.toMessageUi
-import com.joaquim.recimechallenge.recipes.domain.Recipe
 import com.joaquim.recimechallenge.recipes.domain.RecipeQuery
 import com.joaquim.recimechallenge.recipes.domain.RecipeRepository
-import com.joaquim.recimechallenge.recipes.presentation.model.toRecipeCardUi
+import com.joaquim.recimechallenge.recipes.domain.normalizedTerms
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
+
+private const val QUERY_KEY = "query"
+private const val SEARCH_DEBOUNCE_MILLIS = 300L
+private const val NO_DEBOUNCE_MILLIS = 0L
 
 class RecipeListViewModel(
     private val repository: RecipeRepository,
+    private val savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
     private var hasLoadedInitialData = false
 
-    private val _state = MutableStateFlow(RecipeListState())
+    private val retries = MutableStateFlow(0)
+
+    private val _state = MutableStateFlow(restoredState())
+    private var searchedText = _state.value.searchText.trim()
     val state: StateFlow<RecipeListState> = _state
         .onStart {
             if (!hasLoadedInitialData) {
-                load()
+                observeQuery()
                 hasLoadedInitialData = true
             }
         }
@@ -43,35 +54,93 @@ class RecipeListViewModel(
 
     fun onAction(action: RecipeListAction) {
         when (action) {
-            RecipeListAction.OnRetry -> load()
+            is RecipeListAction.OnSearchTextChange -> updateQuery { it.copy(searchText = action.text) }
+
+            RecipeListAction.OnClearSearch -> updateQuery { it.copy(searchText = "") }
+
+            RecipeListAction.OnOpenFilters -> _state.update { it.copy(isFilterSheetOpen = true) }
+
+            RecipeListAction.OnDismissFilters -> _state.update { it.copy(isFilterSheetOpen = false) }
+
+            is RecipeListAction.OnVegetarianChange -> updateFilters { it.copy(vegetarian = if (action.enabled) true else null) }
+
+            is RecipeListAction.OnMinServingsChange -> updateFilters { it.copy(minServings = action.servings) }
+
+            is RecipeListAction.OnIncludeDraftChange -> _state.update { it.copy(includeDraft = action.text) }
+
+            RecipeListAction.OnAddInclude -> updateQuery {
+                it
+                    .withFilters(it.filters.copy(includeIngredients = (it.filters.includeIngredients + it.includeDraft).normalizedTerms()))
+                    .copy(includeDraft = "")
+            }
+
+            is RecipeListAction.OnRemoveInclude -> updateFilters { it.copy(includeIngredients = it.includeIngredients - action.term) }
+
+            is RecipeListAction.OnExcludeDraftChange -> _state.update { it.copy(excludeDraft = action.text) }
+
+            RecipeListAction.OnAddExclude -> updateQuery {
+                it
+                    .withFilters(it.filters.copy(excludeIngredients = (it.filters.excludeIngredients + it.excludeDraft).normalizedTerms()))
+                    .copy(excludeDraft = "")
+            }
+
+            is RecipeListAction.OnRemoveExclude -> updateFilters { it.copy(excludeIngredients = it.excludeIngredients - action.term) }
+
+            RecipeListAction.OnClearFilters -> updateQuery { it.withFilters(RecipeQuery()).copy(includeDraft = "", excludeDraft = "") }
+
+            RecipeListAction.OnClearAll -> updateQuery { it.withFilters(RecipeQuery()).copy(searchText = "", includeDraft = "", excludeDraft = "") }
+
+            RecipeListAction.OnRetry -> {
+                _state.update { it.copy(isLoading = true, message = null) }
+                retries.update { it + 1 }
+            }
         }
     }
 
-    private fun load() {
-        viewModelScope.launch {
-            _state.update { it.copy(isLoading = true, message = null) }
-            val result = repository.search(RecipeQuery())
-            _state.update {
-                when (result) {
-                    is Result.Success -> it.copy(
-                        recipes = result.data.map(Recipe::toRecipeCardUi),
-                        isLoading = false,
-                        message = if (result.data.isEmpty()) emptyCatalogMessage else null,
-                    )
+    private fun restoredState(): RecipeListState {
+        val query = savedStateHandle.get<String>(QUERY_KEY)?.let { AppJson.decodeFromString<RecipeQuery>(it) } ?: RecipeQuery()
+        return RecipeListState(searchText = query.text).withFilters(query.copy(text = ""))
+    }
 
-                    is Result.Error -> it.copy(isLoading = false, message = result.error.toRecipeListMessage())
-                }
+    private fun updateFilters(change: (RecipeQuery) -> RecipeQuery) {
+        updateQuery { it.withFilters(change(it.filters)) }
+    }
+
+    private fun updateQuery(change: (RecipeListState) -> RecipeListState) {
+        val updated = _state.updateAndGet(change)
+        savedStateHandle[QUERY_KEY] = AppJson.encodeToString(updated.filters.copy(text = updated.searchText))
+    }
+
+    @OptIn(FlowPreview::class)
+    private fun observeQuery() {
+        viewModelScope.launch {
+            _state
+                .map { it.filters.copy(text = it.searchText.trim()) }
+                .distinctUntilChanged()
+                .debounce { if (it.text.isEmpty() || it.text == searchedText) NO_DEBOUNCE_MILLIS else SEARCH_DEBOUNCE_MILLIS }
+                .distinctUntilChanged()
+                .combine(retries) { query, _ -> query }
+                .collectLatest { search(it) }
+        }
+    }
+
+    private suspend fun search(query: RecipeQuery) {
+        searchedText = query.text
+        _state.update { it.copy(isRefreshing = !it.isLoading, showResultsLabel = showRecipesLabel) }
+        val result = repository.search(query)
+        _state.update {
+            when (result) {
+                is Result.Success -> it.withResults(result.data, query)
+
+                is Result.Error -> it.copy(
+                    recipes = emptyList(),
+                    resultSummary = null,
+                    showResultsLabel = showRecipesLabel,
+                    isLoading = false,
+                    isRefreshing = false,
+                    message = result.error.toRecipeListMessage(),
+                )
             }
         }
     }
 }
-
-internal val emptyCatalogMessage = MessageUi<RecipeListAction>(
-    title = UiText.StringResource(R.string.recipes_empty_title),
-    body = UiText.StringResource(R.string.recipes_empty_body),
-)
-
-internal fun DataError.toRecipeListMessage(): MessageUi<RecipeListAction> = toMessageUi(
-    title = UiText.StringResource(R.string.recipes_error_title),
-    retryAction = RecipeListAction.OnRetry,
-)

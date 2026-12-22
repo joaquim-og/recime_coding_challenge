@@ -13,6 +13,7 @@ import com.joaquim.recimechallenge.core.domain.DataError
 import com.joaquim.recimechallenge.core.domain.Result
 import com.joaquim.recimechallenge.recipes.domain.RecipeQuery
 import com.joaquim.recimechallenge.recipes.presentation.FakeRecipeRepository
+import com.joaquim.recimechallenge.testdata.AFTER_SUBSCRIPTION_TIMEOUT_MILLIS
 import com.joaquim.recimechallenge.testdata.NO_MATCH_TEXT
 import com.joaquim.recimechallenge.testdata.WITHIN_DEBOUNCE_MILLIS
 import com.joaquim.recimechallenge.testdata.emptyCatalogMessageUi
@@ -93,6 +94,7 @@ class RecipeListViewModelTest {
                 advanceUntilIdle()
                 assertThat(expectMostRecentItem().recipes).first().isEqualTo(shakshukaCard)
             }
+            advanceTimeBy(AFTER_SUBSCRIPTION_TIMEOUT_MILLIS.milliseconds)
         }
 
         assertThat(repository.searchQueries).isEqualTo(listOf(RecipeQuery()))
@@ -377,5 +379,33 @@ class RecipeListViewModelTest {
         first.onAction(RecipeListAction.OnDismissFilters)
         runCurrent()
         assertThat(first.state.value.isFilterSheetOpen).isFalse()
+    }
+
+    @Test
+    fun `a recipe click emits an open event for that recipe`() = runTest {
+        val viewModel = loadedRecipeListViewModel(repository)
+
+        viewModel.events.test {
+            viewModel.onAction(RecipeListAction.OnRecipeClick(lentilSoup.id))
+
+            assertThat(awaitItem()).isEqualTo(RecipeListEvent.OpenRecipe(lentilSoup.id))
+        }
+    }
+
+    @Test
+    fun `the selection marks exactly that card and survives a new search`() = runTest {
+        val viewModel = loadedRecipeListViewModel(repository)
+
+        viewModel.onAction(RecipeListAction.OnSelectionChange(lentilSoup.id))
+        runCurrent()
+        assertThat(viewModel.state.value.recipes.filter { it.isSelected }.map { it.id }).isEqualTo(listOf(lentilSoup.id))
+
+        viewModel.onAction(RecipeListAction.OnVegetarianChange(true))
+        advanceUntilIdle()
+        assertThat(viewModel.state.value.recipes.filter { it.isSelected }.map { it.id }).isEqualTo(listOf(lentilSoup.id))
+
+        viewModel.onAction(RecipeListAction.OnSelectionChange(null))
+        runCurrent()
+        assertThat(viewModel.state.value.recipes.filter { it.isSelected }).isEmpty()
     }
 }

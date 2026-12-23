@@ -13,6 +13,7 @@ import com.joaquim.recimechallenge.core.domain.DataError
 import com.joaquim.recimechallenge.core.domain.Result
 import com.joaquim.recimechallenge.recipes.domain.RecipeQuery
 import com.joaquim.recimechallenge.recipes.presentation.FakeRecipeRepository
+import com.joaquim.recimechallenge.saved.FakeSavedRecipeRepository
 import com.joaquim.recimechallenge.testdata.AFTER_SUBSCRIPTION_TIMEOUT_MILLIS
 import com.joaquim.recimechallenge.testdata.NO_MATCH_TEXT
 import com.joaquim.recimechallenge.testdata.WITHIN_DEBOUNCE_MILLIS
@@ -23,13 +24,16 @@ import com.joaquim.recimechallenge.testdata.lentilSoup
 import com.joaquim.recimechallenge.testdata.noConnectionMessageUi
 import com.joaquim.recimechallenge.testdata.noMatchingRecipesLabelUi
 import com.joaquim.recimechallenge.testdata.noResultsMessageUi
+import com.joaquim.recimechallenge.testdata.noSavedRecipesMessageUi
 import com.joaquim.recimechallenge.testdata.otherErrorMessages
 import com.joaquim.recimechallenge.testdata.padded
 import com.joaquim.recimechallenge.testdata.peanuts
 import com.joaquim.recimechallenge.testdata.recipeCountSummary
 import com.joaquim.recimechallenge.testdata.roastChicken
+import com.joaquim.recimechallenge.testdata.savedChip
 import com.joaquim.recimechallenge.testdata.serverErrorMessageUi
 import com.joaquim.recimechallenge.testdata.servesChip
+import com.joaquim.recimechallenge.testdata.shakshuka
 import com.joaquim.recimechallenge.testdata.shakshukaCard
 import com.joaquim.recimechallenge.testdata.showRecipesLabelUi
 import com.joaquim.recimechallenge.testdata.showResultsLabelUi
@@ -59,6 +63,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(ExperimentalCoroutinesApi::class)
 class RecipeListViewModelTest {
     private val repository = FakeRecipeRepository()
+    private val savedRepository = FakeSavedRecipeRepository()
 
     @Before
     fun setUp() {
@@ -72,7 +77,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `first load shows loading and then the catalog as cards in order`() = runTest {
-        RecipeListViewModel(repository, SavedStateHandle()).state.test {
+        RecipeListViewModel(repository, savedRepository, SavedStateHandle()).state.test {
             assertThat(awaitItem()).isEqualTo(RecipeListState())
 
             val loaded = awaitItem()
@@ -85,7 +90,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `the catalog loads on the first collector and only once across a re-subscription`() = runTest {
-        val viewModel = RecipeListViewModel(repository, SavedStateHandle())
+        val viewModel = RecipeListViewModel(repository, savedRepository, SavedStateHandle())
         advanceUntilIdle()
         assertThat(repository.searchQueries).isEmpty()
 
@@ -104,7 +109,7 @@ class RecipeListViewModelTest {
     fun `an empty catalog shows the empty message without an action`() = runTest {
         repository.searchResult = Result.Success(emptyList())
 
-        RecipeListViewModel(repository, SavedStateHandle()).state.test {
+        RecipeListViewModel(repository, savedRepository, SavedStateHandle()).state.test {
             skipItems(1)
 
             assertThat(awaitItem()).isEqualTo(
@@ -120,7 +125,7 @@ class RecipeListViewModelTest {
     @Test
     fun `a failed load shows the error and retry loads the catalog`() = runTest {
         repository.searchResult = Result.Error(DataError.Network.SERVER_ERROR)
-        val viewModel = RecipeListViewModel(repository, SavedStateHandle())
+        val viewModel = RecipeListViewModel(repository, savedRepository, SavedStateHandle())
 
         viewModel.state.test {
             skipItems(1)
@@ -140,7 +145,7 @@ class RecipeListViewModelTest {
     fun `no connection shows its own title and body`() = runTest {
         repository.searchResult = Result.Error(DataError.Network.NO_CONNECTION)
 
-        RecipeListViewModel(repository, SavedStateHandle()).state.test {
+        RecipeListViewModel(repository, savedRepository, SavedStateHandle()).state.test {
             skipItems(1)
 
             assertThat(awaitItem().message).isEqualTo(noConnectionMessageUi)
@@ -152,7 +157,7 @@ class RecipeListViewModelTest {
         otherErrorMessages.forEach { (error, message) ->
             repository.searchResult = Result.Error(error)
 
-            RecipeListViewModel(repository, SavedStateHandle()).state.test {
+            RecipeListViewModel(repository, savedRepository, SavedStateHandle()).state.test {
                 skipItems(1)
 
                 assertThat(awaitItem().message).isEqualTo(message)
@@ -176,7 +181,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `a filter change searches at once and shows the refreshing bar over the results`() = runTest {
-        val viewModel = RecipeListViewModel(repository, SavedStateHandle())
+        val viewModel = RecipeListViewModel(repository, savedRepository, SavedStateHandle())
         val startTime = currentTime
 
         viewModel.state.test {
@@ -218,7 +223,7 @@ class RecipeListViewModelTest {
 
     @Test
     fun `chips, labels and the summary follow the filters and the results`() = runTest {
-        val viewModel = RecipeListViewModel(repository, SavedStateHandle())
+        val viewModel = RecipeListViewModel(repository, savedRepository, SavedStateHandle())
         assertThat(viewModel.state.value.filtersLabel).isEqualTo(filtersLabelUi)
         assertThat(viewModel.state.value.showResultsLabel).isEqualTo(showRecipesLabelUi)
 
@@ -407,5 +412,134 @@ class RecipeListViewModelTest {
         viewModel.onAction(RecipeListAction.OnSelectionChange(null))
         runCurrent()
         assertThat(viewModel.state.value.recipes.filter { it.isSelected }).isEmpty()
+    }
+
+    @Test
+    fun `saved only shows the saved copies newest first and filters them without a request`() = runTest {
+        savedRepository.saved.value = listOf(lentilSoup, roastChicken, shakshuka)
+        val viewModel = loadedRecipeListViewModel(repository, savedRepository = savedRepository)
+        repository.searchQueries.clear()
+
+        viewModel.onAction(RecipeListAction.OnSavedOnlyChange(true))
+        advanceUntilIdle()
+
+        val saved = viewModel.state.value
+        assertThat(saved.recipes.map { it.id }).isEqualTo(savedRepository.saved.value.map { it.id })
+        assertThat(saved.activeFilters).isEqualTo(listOf(savedChip))
+        assertThat(saved.filtersLabel).isEqualTo(filtersLabelUi(saved.activeFilters.size))
+        assertThat(saved.resultSummary).isEqualTo(recipeCountSummary(savedRepository.saved.value.size))
+
+        viewModel.onAction(RecipeListAction.OnVegetarianChange(true))
+        viewModel.onAction(RecipeListAction.OnIncludeDraftChange(garlic.name.lowercase()))
+        viewModel.onAction(RecipeListAction.OnAddInclude)
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.recipes.map { it.id }).isEqualTo(listOf(lentilSoup.id))
+        assertThat(repository.searchQueries).isEmpty()
+    }
+
+    @Test
+    fun `search text narrows the saved copies without a request`() = runTest {
+        savedRepository.saved.value = listOf(lentilSoup, roastChicken, shakshuka)
+        val viewModel = loadedRecipeListViewModel(repository, savedRepository = savedRepository)
+        viewModel.onAction(RecipeListAction.OnSavedOnlyChange(true))
+        advanceUntilIdle()
+        repository.searchQueries.clear()
+
+        viewModel.onAction(RecipeListAction.OnSearchTextChange(lentilSoup.title.padded()))
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.recipes.map { it.id }).isEqualTo(listOf(lentilSoup.id))
+        assertThat(repository.searchQueries).isEmpty()
+    }
+
+    @Test
+    fun `saved only follows the saved copies while it is on`() = runTest {
+        savedRepository.saved.value = listOf(roastChicken)
+        val viewModel = loadedRecipeListViewModel(repository, savedRepository = savedRepository)
+        viewModel.onAction(RecipeListAction.OnSavedOnlyChange(true))
+        advanceUntilIdle()
+
+        savedRepository.save(lentilSoup)
+        advanceUntilIdle()
+        assertThat(viewModel.state.value.recipes.map { it.id }).isEqualTo(listOf(lentilSoup.id, roastChicken.id))
+
+        savedRepository.remove(roastChicken.id)
+        advanceUntilIdle()
+        assertThat(viewModel.state.value.recipes.map { it.id }).isEqualTo(listOf(lentilSoup.id))
+    }
+
+    @Test
+    fun `saved only with nothing saved shows the empty-saved message and its action shows the catalog`() = runTest {
+        val viewModel = loadedRecipeListViewModel(repository, savedRepository = savedRepository)
+
+        viewModel.onAction(RecipeListAction.OnSavedOnlyChange(true))
+        viewModel.onAction(RecipeListAction.OnVegetarianChange(true))
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.message).isEqualTo(noSavedRecipesMessageUi)
+        assertThat(viewModel.state.value.recipes).isEmpty()
+
+        viewModel.onAction(checkNotNull(noSavedRecipesMessageUi.action))
+        advanceUntilIdle()
+
+        val catalog = viewModel.state.value
+        assertThat(catalog.savedOnly).isFalse()
+        assertThat(catalog.message).isNull()
+        assertThat(catalog.activeFilters).isEqualTo(listOf(vegetarianChip))
+        assertThat(catalog.recipes.map { it.id }).isEqualTo(testRecipes.map { it.id })
+    }
+
+    @Test
+    fun `saved recipes that match no filter show the no-results message and clearing turns saved only off`() = runTest {
+        savedRepository.saved.value = listOf(roastChicken)
+        val viewModel = loadedRecipeListViewModel(repository, savedRepository = savedRepository)
+
+        viewModel.onAction(RecipeListAction.OnSavedOnlyChange(true))
+        viewModel.onAction(RecipeListAction.OnVegetarianChange(true))
+        advanceUntilIdle()
+        assertThat(viewModel.state.value.message).isEqualTo(noResultsMessageUi)
+
+        viewModel.onAction(RecipeListAction.OnClearAll)
+        advanceUntilIdle()
+
+        assertThat(viewModel.state.value.savedOnly).isFalse()
+        assertThat(viewModel.state.value.activeFilters).isEmpty()
+        assertThat(viewModel.state.value.recipes.map { it.id }).isEqualTo(testRecipes.map { it.id })
+    }
+
+    @Test
+    fun `the saved mark follows the saved ids`() = runTest {
+        val viewModel = loadedRecipeListViewModel(repository, savedRepository = savedRepository)
+        assertThat(viewModel.state.value.recipes.filter { it.isSaved }).isEmpty()
+
+        savedRepository.save(lentilSoup)
+        advanceUntilIdle()
+        assertThat(viewModel.state.value.recipes.filter { it.isSaved }.map { it.id }).isEqualTo(listOf(lentilSoup.id))
+
+        viewModel.onAction(RecipeListAction.OnVegetarianChange(true))
+        advanceUntilIdle()
+        assertThat(viewModel.state.value.recipes.filter { it.isSaved }.map { it.id }).isEqualTo(listOf(lentilSoup.id))
+
+        savedRepository.remove(lentilSoup.id)
+        advanceUntilIdle()
+        assertThat(viewModel.state.value.recipes.filter { it.isSaved }).isEmpty()
+    }
+
+    @Test
+    fun `a new view model restores saved only and shows the saved copies without a request`() = runTest {
+        savedRepository.saved.value = listOf(roastChicken)
+        val savedStateHandle = SavedStateHandle()
+        val first = loadedRecipeListViewModel(repository, savedStateHandle, savedRepository)
+        first.onAction(RecipeListAction.OnSavedOnlyChange(true))
+        advanceUntilIdle()
+        repository.searchQueries.clear()
+
+        val restored = loadedRecipeListViewModel(repository, savedStateHandle, savedRepository)
+
+        assertThat(restored.state.value.savedOnly).isTrue()
+        assertThat(restored.state.value.activeFilters).isEqualTo(listOf(savedChip))
+        assertThat(restored.state.value.recipes.map { it.id }).isEqualTo(listOf(roastChicken.id))
+        assertThat(repository.searchQueries).isEmpty()
     }
 }

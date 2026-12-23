@@ -11,6 +11,10 @@ val recipeNotFoundMessageUi = recipeDetailRetryMessage(R.string.recipe_error_tit
 
 val recipeNoConnectionMessageUi = recipeDetailRetryMessage(R.string.error_no_connection_title, R.string.error_no_connection_body)
 
+val savedRecipesErrorText: UiText = UiText.StringResource(R.string.saved_update_failed)
+
+val savedStorageFullText: UiText = UiText.StringResource(R.string.saved_storage_full)
+
 private fun recipeDetailRetryMessage(
     title: Int,
     body: Int,

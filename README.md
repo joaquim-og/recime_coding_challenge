@@ -216,6 +216,18 @@ Test data lives once in a `testdata` package and helpers in `testutil`. [CI](.gi
 - **No catalog cache**: every search is a request. With a mock this costs nothing. With a real API it is the first thing I would change.
 - **Colors** are a fixed light and dark scheme, not Material You dynamic color.
 
+## Known limitations
+
+- Not verified with TalkBack or Accessibility Scanner. Content descriptions, headings, live regions and state descriptions are in the code, but I checked them only by reading the code and the UI tree.
+- The network error and no-connection states are unit-tested and snapshot-tested, but cannot be triggered in the running app because the API is a mock.
+- The saved list works without the API, but opening a recipe always fetches it from the API.
+- A failed read of the saved-recipes database has no error state, and a stored row that cannot be decoded is skipped silently. Write failures do show a message.
+- The search query is stored in `SavedStateHandle` as a JSON string, and text fields are driven by ViewModel state, so a very fast typist could in theory lose a character.
+- Each opened recipe keeps its ViewModel until the Activity ends: a recipe that failed to load keeps its error until "Try again", and a recipe that was scrolled, closed and reopened opens at its previous scroll position.
+- Two-pane quirks: one back press leaves the app instead of clearing the selection (the scaffold navigator's default), and with the saved filter on, removing the open recipe from saved scrolls the list back to the top. A phone in landscape is wide enough to show two panes, with a short list, and the keyboard covers most of the content there.
+- The adaptive navigation API is still experimental (opt-in), and the snapshot baselines were recorded and verified on macOS only, not on Linux or Windows.
+- No pagination, no deep links, English only.
+
 ## What I would do next
 
 - A real backend with paging, and an offline cache of the catalog.

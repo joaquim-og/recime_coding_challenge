@@ -16,12 +16,17 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -45,9 +50,11 @@ import com.joaquim.recimechallenge.core.presentation.ObserveAsEvents
 import com.joaquim.recimechallenge.core.presentation.asString
 import com.joaquim.recimechallenge.recipes.presentation.components.RecipeFacts
 import com.joaquim.recimechallenge.recipes.presentation.components.RecipeImage
+import com.joaquim.recimechallenge.recipes.presentation.components.SaveToggleButton
 import com.joaquim.recimechallenge.recipes.presentation.model.RecipeDetailUi
 import com.joaquim.recimechallenge.recipes.presentation.preview.sampleLongRecipeDetail
 import com.joaquim.recimechallenge.recipes.presentation.preview.sampleRecipeDetail
+import kotlinx.coroutines.launch
 import org.koin.androidx.compose.koinViewModel
 import org.koin.core.parameter.parametersOf
 
@@ -62,15 +69,20 @@ fun RecipeDetailRoot(
     viewModel: RecipeDetailViewModel = koinViewModel(key = recipeId) { parametersOf(recipeId) },
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val snackbarHostState = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
+    val resources = LocalResources.current
     ObserveAsEvents(viewModel.events) { event ->
         when (event) {
             RecipeDetailEvent.NavigateBack -> onBack()
+            is RecipeDetailEvent.ShowMessage -> scope.launch { snackbarHostState.showSnackbar(event.message.asString(resources)) }
         }
     }
     RecipeDetailScreen(
         state = state,
         showBack = showBack,
         onAction = viewModel::onAction,
+        snackbarHostState = snackbarHostState,
     )
 }
 
@@ -79,6 +91,7 @@ fun RecipeDetailScreen(
     state: RecipeDetailState,
     showBack: Boolean,
     onAction: (RecipeDetailAction) -> Unit,
+    snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
 ) {
     Scaffold(
         topBar = {
@@ -94,8 +107,17 @@ fun RecipeDetailScreen(
                         }
                     }
                 },
+                actions = {
+                    if (state.recipe != null) {
+                        SaveToggleButton(
+                            isSaved = state.isSaved,
+                            onToggle = { onAction(RecipeDetailAction.OnToggleSave) },
+                        )
+                    }
+                },
             )
         },
+        snackbarHost = { SnackbarHost(hostState = snackbarHostState) },
     ) { innerPadding ->
         ContentCrossfade(
             targetState = state,
@@ -217,7 +239,7 @@ private fun RecipeDetailScreenPreview() {
 @Composable
 private fun RecipeDetailScreenLongRecipePreview() {
     RecipeDetailScreen(
-        state = RecipeDetailState(recipe = sampleLongRecipeDetail, isLoading = false),
+        state = RecipeDetailState(recipe = sampleLongRecipeDetail, isLoading = false, isSaved = true),
         showBack = true,
         onAction = {},
     )

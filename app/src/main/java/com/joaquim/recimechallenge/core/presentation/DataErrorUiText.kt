@@ -3,7 +3,7 @@ package com.joaquim.recimechallenge.core.presentation
 import com.joaquim.recimechallenge.R
 import com.joaquim.recimechallenge.core.domain.DataError
 
-fun DataError.toUiText(): UiText = UiText.StringResource(
+fun DataError.Network.toUiText(): UiText = UiText.StringResource(
     when (this) {
         DataError.Network.NO_CONNECTION -> R.string.error_no_connection_body
 
@@ -18,7 +18,7 @@ fun DataError.toUiText(): UiText = UiText.StringResource(
     },
 )
 
-fun <A> DataError.toMessageUi(
+fun <A> DataError.Network.toMessageUi(
     title: UiText,
     retryAction: A,
 ): MessageUi<A> = MessageUi(

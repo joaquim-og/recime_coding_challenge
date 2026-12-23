@@ -18,7 +18,14 @@ internal val noResultsMessage = MessageUi<RecipeListAction>(
     action = RecipeListAction.OnClearAll,
 )
 
-internal fun DataError.toRecipeListMessage(): MessageUi<RecipeListAction> = toMessageUi(
+internal val noSavedRecipesMessage = MessageUi<RecipeListAction>(
+    title = UiText.StringResource(R.string.saved_empty_title),
+    body = UiText.StringResource(R.string.saved_empty_body),
+    actionLabel = UiText.StringResource(R.string.action_show_all_recipes),
+    action = RecipeListAction.OnSavedOnlyChange(false),
+)
+
+internal fun DataError.Network.toRecipeListMessage(): MessageUi<RecipeListAction> = toMessageUi(
     title = UiText.StringResource(R.string.recipes_error_title),
     retryAction = RecipeListAction.OnRetry,
 )

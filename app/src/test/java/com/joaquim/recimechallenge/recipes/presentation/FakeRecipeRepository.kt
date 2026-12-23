@@ -16,6 +16,10 @@ class FakeRecipeRepository : RecipeRepository {
 
     val searchQueries = mutableListOf<RecipeQuery>()
 
+    var recipeError: DataError.Network? = null
+
+    val recipeRequests = mutableListOf<String>()
+
     override suspend fun search(query: RecipeQuery): Result<List<Recipe>, DataError.Network> {
         searchQueries += query
         val result = searchResult
@@ -23,6 +27,11 @@ class FakeRecipeRepository : RecipeRepository {
         return result
     }
 
-    override suspend fun getRecipe(id: String): Result<Recipe, DataError.Network> = testRecipes.find { it.id == id }?.let { Result.Success(it) }
-        ?: Result.Error(DataError.Network.NOT_FOUND)
+    override suspend fun getRecipe(id: String): Result<Recipe, DataError.Network> {
+        recipeRequests += id
+        val error = recipeError
+        yield()
+        if (error != null) return Result.Error(error)
+        return testRecipes.find { it.id == id }?.let { Result.Success(it) } ?: Result.Error(DataError.Network.NOT_FOUND)
+    }
 }

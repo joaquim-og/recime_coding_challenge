@@ -26,6 +26,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,6 +53,7 @@ import com.joaquim.recimechallenge.core.designsystem.theme.SpacingMedium
 import com.joaquim.recimechallenge.core.designsystem.theme.SpacingSmall
 import com.joaquim.recimechallenge.core.designsystem.theme.standardTween
 import com.joaquim.recimechallenge.core.domain.DataError
+import com.joaquim.recimechallenge.core.presentation.ObserveAsEvents
 import com.joaquim.recimechallenge.core.presentation.asString
 import com.joaquim.recimechallenge.recipes.domain.RecipeQuery
 import com.joaquim.recimechallenge.recipes.presentation.components.ActiveFilterChips
@@ -65,8 +67,20 @@ import org.koin.androidx.compose.koinViewModel
 private val CardMinWidth = 280.dp
 
 @Composable
-fun RecipeListRoot(viewModel: RecipeListViewModel = koinViewModel()) {
+fun RecipeListRoot(
+    selectedRecipeId: String?,
+    onOpenRecipe: (String) -> Unit,
+    viewModel: RecipeListViewModel = koinViewModel(),
+) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    ObserveAsEvents(viewModel.events) { event ->
+        when (event) {
+            is RecipeListEvent.OpenRecipe -> onOpenRecipe(event.id)
+        }
+    }
+    LaunchedEffect(selectedRecipeId) {
+        viewModel.onAction(RecipeListAction.OnSelectionChange(selectedRecipeId))
+    }
     RecipeListScreen(
         state = state,
         onAction = viewModel::onAction,
@@ -125,6 +139,8 @@ fun RecipeListScreen(
                         items(items = shown.recipes, key = { it.id }) { recipe ->
                             RecipeCard(
                                 recipe = recipe,
+                                onClickLabel = stringResource(R.string.recipe_open),
+                                onClick = { onAction(RecipeListAction.OnRecipeClick(recipe.id)) },
                                 modifier = Modifier.animateItem(
                                     fadeInSpec = standardTween(MOTION_DURATION_SHORT_MILLIS),
                                     placementSpec = standardTween(MOTION_DURATION_MEDIUM_MILLIS),

@@ -10,6 +10,8 @@ import com.joaquim.recimechallenge.recipes.domain.RecipeQuery
 import com.joaquim.recimechallenge.recipes.domain.RecipeRepository
 import com.joaquim.recimechallenge.recipes.domain.normalizedTerms
 import kotlinx.coroutines.FlowPreview
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,6 +21,7 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
+import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
@@ -36,6 +39,9 @@ class RecipeListViewModel(
     private var hasLoadedInitialData = false
 
     private val retries = MutableStateFlow(0)
+
+    private val _events = Channel<RecipeListEvent>()
+    val events: Flow<RecipeListEvent> = _events.receiveAsFlow()
 
     private val _state = MutableStateFlow(restoredState())
     private var searchedText = _state.value.searchText.trim()
@@ -94,6 +100,10 @@ class RecipeListViewModel(
                 _state.update { it.copy(isLoading = true, message = null) }
                 retries.update { it + 1 }
             }
+
+            is RecipeListAction.OnRecipeClick -> viewModelScope.launch { _events.send(RecipeListEvent.OpenRecipe(action.id)) }
+
+            is RecipeListAction.OnSelectionChange -> _state.update { it.withSelection(action.id) }
         }
     }
 

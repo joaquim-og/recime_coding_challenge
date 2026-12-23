@@ -30,4 +30,8 @@ sealed interface RecipeListAction {
     data object OnClearAll : RecipeListAction
 
     data object OnRetry : RecipeListAction
+
+    data class OnRecipeClick(val id: String) : RecipeListAction
+
+    data class OnSelectionChange(val id: String?) : RecipeListAction
 }

@@ -22,6 +22,7 @@ data class RecipeListState(
     val isRefreshing: Boolean = false,
     val message: MessageUi<RecipeListAction>? = null,
     val isFilterSheetOpen: Boolean = false,
+    val selectedRecipeId: String? = null,
 )
 
 internal val showRecipesLabel: UiText = UiText.StringResource(R.string.filters_show_recipes)
@@ -43,7 +44,7 @@ internal fun RecipeListState.withResults(
     recipes: List<Recipe>,
     query: RecipeQuery,
 ): RecipeListState = copy(
-    recipes = recipes.map(Recipe::toRecipeCardUi),
+    recipes = recipes.map { it.toRecipeCardUi(isSelected = it.id == selectedRecipeId) },
     resultSummary = if (recipes.isEmpty()) null else UiText.PluralResource(R.plurals.recipes_count, recipes.size, listOf(recipes.size)),
     showResultsLabel = if (recipes.isEmpty()) {
         UiText.StringResource(R.string.filters_no_results)
@@ -57,6 +58,11 @@ internal fun RecipeListState.withResults(
         query == RecipeQuery() -> emptyCatalogMessage
         else -> noResultsMessage
     },
+)
+
+internal fun RecipeListState.withSelection(recipeId: String?): RecipeListState = copy(
+    recipes = recipes.map { it.copy(isSelected = it.id == recipeId) },
+    selectedRecipeId = recipeId,
 )
 
 private fun RecipeQuery.toActiveFilters(): List<ActiveFilterUi> = buildList {

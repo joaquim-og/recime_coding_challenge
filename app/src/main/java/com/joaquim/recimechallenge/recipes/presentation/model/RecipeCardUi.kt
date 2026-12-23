@@ -9,4 +9,5 @@ data class RecipeCardUi(
     val imageUrl: String?,
     val servingsLabel: UiText,
     val dietaryLabels: List<UiText>,
+    val isSelected: Boolean = false,
 )

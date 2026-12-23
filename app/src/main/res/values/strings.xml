@@ -22,6 +22,10 @@
         <item quantity="other">%d recipes</item>
     </plurals>
 
+    <string name="saved_empty_title">No saved recipes yet</string>
+    <string name="saved_empty_body">Tap the bookmark on a recipe to keep it here.</string>
+    <string name="action_show_all_recipes">Show all recipes</string>
+
     <string name="search_placeholder">Search recipes</string>
     <string name="search_clear">Clear search</string>
 
@@ -41,6 +45,7 @@
     <string name="filter_exclude_placeholder">e.g. peanuts</string>
     <string name="filter_add_ingredient">Add ingredient</string>
     <string name="filter_remove_term">Remove %s</string>
+    <string name="filter_saved_only">Saved recipes only</string>
     <string name="filters_clear_all">Clear all</string>
     <plurals name="filters_show_results">
         <item quantity="one">Show %d recipe</item>
@@ -64,6 +69,12 @@
     <string name="recipe_ingredient_line">%1$s %2$s</string>
     <string name="recipe_instructions">Instructions</string>
     <string name="recipe_step">%1$d. %2$s</string>
+    <string name="recipe_save">Save recipe</string>
+    <string name="recipe_remove_saved">Remove from saved</string>
+    <string name="recipe_saved">Saved</string>
+    <string name="recipe_not_saved">Not saved</string>
+    <string name="saved_update_failed">Couldn\'t update your saved recipes. Try again.</string>
+    <string name="saved_storage_full">Your device is out of storage. Free up some space and try again.</string>
     <string name="recipe_select_title">Select a recipe</string>
     <string name="recipe_select_body">Its ingredients and steps will show here.</string>
 </resources>

@@ -11,7 +11,12 @@ internal val selectRecipeMessage = MessageUi<RecipeDetailAction>(
     body = UiText.StringResource(R.string.recipe_select_body),
 )
 
-internal fun DataError.toRecipeDetailMessage(): MessageUi<RecipeDetailAction> {
+internal fun DataError.Local.toSavedUpdateFailedMessage(): UiText = when (this) {
+    DataError.Local.DISK_FULL -> UiText.StringResource(R.string.saved_storage_full)
+    DataError.Local.UNKNOWN -> UiText.StringResource(R.string.saved_update_failed)
+}
+
+internal fun DataError.Network.toRecipeDetailMessage(): MessageUi<RecipeDetailAction> {
     val message = toMessageUi(
         title = UiText.StringResource(R.string.recipe_error_title),
         retryAction = RecipeDetailAction.OnRetry,

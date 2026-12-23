@@ -11,6 +11,7 @@ data class RecipeDetailState(
     val recipe: RecipeDetailUi? = null,
     val isLoading: Boolean = true,
     val message: MessageUi<RecipeDetailAction>? = null,
+    val isSaved: Boolean = false,
 )
 
 internal fun Result<Recipe, DataError.Network>.toRecipeDetailState(): RecipeDetailState = when (this) {

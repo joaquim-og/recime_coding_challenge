@@ -9,6 +9,7 @@ import com.joaquim.recimechallenge.core.presentation.SUBSCRIPTION_TIMEOUT_MILLIS
 import com.joaquim.recimechallenge.recipes.domain.RecipeQuery
 import com.joaquim.recimechallenge.recipes.domain.RecipeRepository
 import com.joaquim.recimechallenge.recipes.domain.normalizedTerms
+import com.joaquim.recimechallenge.saved.domain.SavedRecipeRepository
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.Flow
@@ -28,11 +29,13 @@ import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.launch
 
 private const val QUERY_KEY = "query"
+private const val SAVED_ONLY_KEY = "savedOnly"
 private const val SEARCH_DEBOUNCE_MILLIS = 300L
 private const val NO_DEBOUNCE_MILLIS = 0L
 
 class RecipeListViewModel(
     private val repository: RecipeRepository,
+    private val savedRepository: SavedRecipeRepository,
     private val savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -46,6 +49,7 @@ class RecipeListViewModel(
     private val _state = MutableStateFlow(restoredState())
     private var searchedText = _state.value.searchText.trim()
     val state: StateFlow<RecipeListState> = _state
+        .combine(savedRepository.observeSavedIds()) { state, savedIds -> state.withSavedIds(savedIds) }
         .onStart {
             if (!hasLoadedInitialData) {
                 observeQuery()
@@ -92,9 +96,15 @@ class RecipeListViewModel(
 
             is RecipeListAction.OnRemoveExclude -> updateFilters { it.copy(excludeIngredients = it.excludeIngredients - action.term) }
 
-            RecipeListAction.OnClearFilters -> updateQuery { it.withFilters(RecipeQuery()).copy(includeDraft = "", excludeDraft = "") }
+            is RecipeListAction.OnSavedOnlyChange -> updateQuery { it.withFilters(it.filters, savedOnly = action.enabled) }
 
-            RecipeListAction.OnClearAll -> updateQuery { it.withFilters(RecipeQuery()).copy(searchText = "", includeDraft = "", excludeDraft = "") }
+            RecipeListAction.OnClearFilters -> updateQuery {
+                it.withFilters(RecipeQuery(), savedOnly = false).copy(includeDraft = "", excludeDraft = "")
+            }
+
+            RecipeListAction.OnClearAll -> updateQuery {
+                it.withFilters(RecipeQuery(), savedOnly = false).copy(searchText = "", includeDraft = "", excludeDraft = "")
+            }
 
             RecipeListAction.OnRetry -> {
                 _state.update { it.copy(isLoading = true, message = null) }
@@ -109,7 +119,8 @@ class RecipeListViewModel(
 
     private fun restoredState(): RecipeListState {
         val query = savedStateHandle.get<String>(QUERY_KEY)?.let { AppJson.decodeFromString<RecipeQuery>(it) } ?: RecipeQuery()
-        return RecipeListState(searchText = query.text).withFilters(query.copy(text = ""))
+        return RecipeListState(searchText = query.text)
+            .withFilters(query.copy(text = ""), savedOnly = savedStateHandle[SAVED_ONLY_KEY] ?: false)
     }
 
     private fun updateFilters(change: (RecipeQuery) -> RecipeQuery) {
@@ -119,19 +130,25 @@ class RecipeListViewModel(
     private fun updateQuery(change: (RecipeListState) -> RecipeListState) {
         val updated = _state.updateAndGet(change)
         savedStateHandle[QUERY_KEY] = AppJson.encodeToString(updated.filters.copy(text = updated.searchText))
+        savedStateHandle[SAVED_ONLY_KEY] = updated.savedOnly
     }
 
     @OptIn(FlowPreview::class)
     private fun observeQuery() {
         viewModelScope.launch {
             _state
-                .map { it.filters.copy(text = it.searchText.trim()) }
+                .map { it.filters.copy(text = it.searchText.trim()) to it.savedOnly }
                 .distinctUntilChanged()
-                .debounce { if (it.text.isEmpty() || it.text == searchedText) NO_DEBOUNCE_MILLIS else SEARCH_DEBOUNCE_MILLIS }
+                .debounce { (query, _) -> if (query.text.isEmpty() || query.text == searchedText) NO_DEBOUNCE_MILLIS else SEARCH_DEBOUNCE_MILLIS }
                 .distinctUntilChanged()
-                .combine(retries) { query, _ -> query }
-                .collectLatest { search(it) }
+                .combine(retries) { request, _ -> request }
+                .collectLatest { (query, savedOnly) -> if (savedOnly) showSaved(query) else search(query) }
         }
+    }
+
+    private suspend fun showSaved(query: RecipeQuery) {
+        searchedText = query.text
+        savedRepository.observeSaved().collect { saved -> _state.update { it.withSavedResults(saved, query) } }
     }
 
     private suspend fun search(query: RecipeQuery) {

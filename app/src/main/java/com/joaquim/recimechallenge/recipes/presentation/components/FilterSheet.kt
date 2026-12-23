@@ -49,6 +49,7 @@ private val servingsOptions = listOf(2, 4, 6)
 @Composable
 fun FilterSheet(
     filters: RecipeQuery,
+    savedOnly: Boolean,
     includeDraft: String,
     excludeDraft: String,
     showResultsLabel: String,
@@ -67,6 +68,7 @@ fun FilterSheet(
     ) {
         FilterSheetContent(
             filters = filters,
+            savedOnly = savedOnly,
             includeDraft = includeDraft,
             excludeDraft = excludeDraft,
             showResultsLabel = showResultsLabel,
@@ -83,6 +85,7 @@ fun FilterSheet(
 @Composable
 fun FilterSheetContent(
     filters: RecipeQuery,
+    savedOnly: Boolean,
     includeDraft: String,
     excludeDraft: String,
     showResultsLabel: String,
@@ -113,6 +116,11 @@ fun FilterSheetContent(
             label = stringResource(R.string.filter_vegetarian_only),
             checked = filters.vegetarian == true,
             onCheckedChange = { onAction(RecipeListAction.OnVegetarianChange(it)) },
+        )
+        SwitchRow(
+            label = stringResource(R.string.filter_saved_only),
+            checked = savedOnly,
+            onCheckedChange = { onAction(RecipeListAction.OnSavedOnlyChange(it)) },
         )
         SectionHeading(text = stringResource(R.string.filter_servings))
         FlowRow(
@@ -170,6 +178,7 @@ fun FilterSheetContent(
 private fun FilterSheetContentPreview() {
     FilterSheetContent(
         filters = sampleFilters,
+        savedOnly = true,
         includeDraft = "",
         excludeDraft = "",
         showResultsLabel = sampleFilteredState.showResultsLabel.asString(),
@@ -183,6 +192,7 @@ private fun FilterSheetContentPreview() {
 private fun FilterSheetContentNoFiltersPreview() {
     FilterSheetContent(
         filters = RecipeQuery(),
+        savedOnly = false,
         includeDraft = "",
         excludeDraft = "",
         showResultsLabel = stringResource(R.string.filters_show_recipes),

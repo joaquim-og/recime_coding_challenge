@@ -12,6 +12,8 @@ sealed interface Result<out D, out E : Error> {
     ) : Result<Nothing, E>
 }
 
+typealias EmptyResult<E> = Result<Unit, E>
+
 inline fun <T, E : Error, R> Result<T, E>.map(transform: (T) -> R): Result<R, E> = when (this) {
     is Result.Success -> Result.Success(transform(data))
     is Result.Error -> this

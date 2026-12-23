@@ -36,3 +36,8 @@ val showRecipesLabelUi: UiText = UiText.StringResource(R.string.filters_show_rec
 val noMatchingRecipesLabelUi: UiText = UiText.StringResource(R.string.filters_no_results)
 
 fun showResultsLabelUi(count: Int): UiText = UiText.PluralResource(R.plurals.filters_show_results, count, listOf(count))
+
+val savedChip = ActiveFilterUi(
+    label = UiText.StringResource(R.string.recipe_saved),
+    onRemove = RecipeListAction.OnSavedOnlyChange(false),
+)

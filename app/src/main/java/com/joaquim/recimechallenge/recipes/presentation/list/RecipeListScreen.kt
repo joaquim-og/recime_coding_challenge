@@ -217,7 +217,7 @@ private fun RecipeListTopBar(
 
 @ScreenPreviews
 @Composable
-private fun RecipeListScreenResultsPreview() {
+internal fun RecipeListScreenResultsPreview() {
     RecipeListScreen(
         state = RecipeListState().withResults(sampleRecipes, RecipeQuery()),
         onAction = {},
@@ -226,7 +226,16 @@ private fun RecipeListScreenResultsPreview() {
 
 @ScreenPreviews
 @Composable
-private fun RecipeListScreenFiltersActivePreview() {
+internal fun RecipeListScreenFiltersActivePreview() {
+    RecipeListScreen(
+        state = sampleFilteredState,
+        onAction = {},
+    )
+}
+
+@ScreenPreviews
+@Composable
+private fun RecipeListScreenRefreshingPreview() {
     RecipeListScreen(
         state = sampleFilteredState.copy(isRefreshing = true),
         onAction = {},
@@ -253,7 +262,7 @@ private fun RecipeListScreenEmptyPreview() {
 
 @ScreenPreviews
 @Composable
-private fun RecipeListScreenNoResultsPreview() {
+internal fun RecipeListScreenNoResultsPreview() {
     RecipeListScreen(
         state = sampleFilteredState.withResults(emptyList(), sampleFilters),
         onAction = {},
@@ -282,7 +291,7 @@ private fun RecipeListScreenErrorPreview() {
 
 @ScreenPreviews
 @Composable
-private fun RecipeListScreenNoConnectionPreview() {
+internal fun RecipeListScreenNoConnectionPreview() {
     RecipeListScreen(
         state = RecipeListState(isLoading = false, message = DataError.Network.NO_CONNECTION.toRecipeListMessage()),
         onAction = {},

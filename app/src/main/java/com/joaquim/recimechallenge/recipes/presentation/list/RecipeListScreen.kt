@@ -166,6 +166,7 @@ fun RecipeListScreen(
     if (state.isFilterSheetOpen) {
         FilterSheet(
             filters = state.filters,
+            savedOnly = state.savedOnly,
             includeDraft = state.includeDraft,
             excludeDraft = state.excludeDraft,
             showResultsLabel = state.showResultsLabel.asString(),
@@ -255,6 +256,17 @@ private fun RecipeListScreenEmptyPreview() {
 private fun RecipeListScreenNoResultsPreview() {
     RecipeListScreen(
         state = sampleFilteredState.withResults(emptyList(), sampleFilters),
+        onAction = {},
+    )
+}
+
+@ScreenPreviews
+@Composable
+private fun RecipeListScreenNoSavedRecipesPreview() {
+    RecipeListScreen(
+        state = RecipeListState()
+            .withFilters(RecipeQuery(), savedOnly = true)
+            .withSavedResults(emptyList(), RecipeQuery()),
         onAction = {},
     )
 }

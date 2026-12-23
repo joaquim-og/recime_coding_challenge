@@ -5,12 +5,14 @@ import com.joaquim.recimechallenge.core.presentation.MessageUi
 import com.joaquim.recimechallenge.core.presentation.UiText
 import com.joaquim.recimechallenge.recipes.domain.Recipe
 import com.joaquim.recimechallenge.recipes.domain.RecipeQuery
+import com.joaquim.recimechallenge.recipes.domain.matches
 import com.joaquim.recimechallenge.recipes.presentation.model.RecipeCardUi
 import com.joaquim.recimechallenge.recipes.presentation.model.toRecipeCardUi
 
 data class RecipeListState(
     val searchText: String = "",
     val filters: RecipeQuery = RecipeQuery(),
+    val savedOnly: Boolean = false,
     val includeDraft: String = "",
     val excludeDraft: String = "",
     val recipes: List<RecipeCardUi> = emptyList(),
@@ -27,10 +29,14 @@ data class RecipeListState(
 
 internal val showRecipesLabel: UiText = UiText.StringResource(R.string.filters_show_recipes)
 
-internal fun RecipeListState.withFilters(filters: RecipeQuery): RecipeListState {
-    val activeFilters = filters.toActiveFilters()
+internal fun RecipeListState.withFilters(
+    filters: RecipeQuery,
+    savedOnly: Boolean = this.savedOnly,
+): RecipeListState {
+    val activeFilters = if (savedOnly) listOf(savedFilter) + filters.toActiveFilters() else filters.toActiveFilters()
     return copy(
         filters = filters,
+        savedOnly = savedOnly,
         activeFilters = activeFilters,
         filtersLabel = if (activeFilters.isEmpty()) {
             UiText.StringResource(R.string.filters_title)
@@ -60,10 +66,24 @@ internal fun RecipeListState.withResults(
     },
 )
 
+internal fun RecipeListState.withSavedResults(
+    saved: List<Recipe>,
+    query: RecipeQuery,
+): RecipeListState {
+    val results = withResults(saved.filter { it.matches(query) }, query)
+    return if (saved.isEmpty()) results.copy(message = noSavedRecipesMessage) else results
+}
+
+internal fun RecipeListState.withSavedIds(savedIds: Set<String>): RecipeListState = copy(
+    recipes = recipes.map { it.copy(isSaved = it.id in savedIds) },
+)
+
 internal fun RecipeListState.withSelection(recipeId: String?): RecipeListState = copy(
     recipes = recipes.map { it.copy(isSelected = it.id == recipeId) },
     selectedRecipeId = recipeId,
 )
+
+private val savedFilter = ActiveFilterUi(UiText.StringResource(R.string.recipe_saved), RecipeListAction.OnSavedOnlyChange(false))
 
 private fun RecipeQuery.toActiveFilters(): List<ActiveFilterUi> = buildList {
     if (vegetarian == true) {

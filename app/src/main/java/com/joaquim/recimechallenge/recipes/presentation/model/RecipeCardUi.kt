@@ -10,4 +10,5 @@ data class RecipeCardUi(
     val servingsLabel: UiText,
     val dietaryLabels: List<UiText>,
     val isSelected: Boolean = false,
+    val isSaved: Boolean = false,
 )

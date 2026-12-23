@@ -25,6 +25,8 @@ sealed interface RecipeListAction {
 
     data class OnRemoveExclude(val term: String) : RecipeListAction
 
+    data class OnSavedOnlyChange(val enabled: Boolean) : RecipeListAction
+
     data object OnClearFilters : RecipeListAction
 
     data object OnClearAll : RecipeListAction

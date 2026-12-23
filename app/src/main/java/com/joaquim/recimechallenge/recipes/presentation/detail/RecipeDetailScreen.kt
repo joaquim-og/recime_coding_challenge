@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.joaquim.recimechallenge.R
@@ -48,8 +49,10 @@ import com.joaquim.recimechallenge.core.designsystem.theme.SpacingSmall
 import com.joaquim.recimechallenge.core.domain.DataError
 import com.joaquim.recimechallenge.core.presentation.ObserveAsEvents
 import com.joaquim.recimechallenge.core.presentation.asString
+import com.joaquim.recimechallenge.recipes.presentation.components.IngredientRow
 import com.joaquim.recimechallenge.recipes.presentation.components.RecipeFacts
 import com.joaquim.recimechallenge.recipes.presentation.components.RecipeImage
+import com.joaquim.recimechallenge.recipes.presentation.components.RecipeStepRow
 import com.joaquim.recimechallenge.recipes.presentation.components.SaveToggleButton
 import com.joaquim.recimechallenge.recipes.presentation.model.RecipeDetailUi
 import com.joaquim.recimechallenge.recipes.presentation.preview.sampleLongRecipeDetail
@@ -182,7 +185,7 @@ private fun RecipeDetailContent(
                         heading()
                         liveRegion = LiveRegionMode.Polite
                     },
-                    style = MaterialTheme.typography.headlineSmall,
+                    style = MaterialTheme.typography.headlineMedium,
                 )
                 Text(
                     text = recipe.description,
@@ -195,12 +198,26 @@ private fun RecipeDetailContent(
                 )
                 RecipeDetailSection(
                     heading = stringResource(R.string.recipe_ingredients),
-                    lines = recipe.ingredients.map { it.asString() },
-                )
+                    itemSpacing = SpacingSmall,
+                ) {
+                    recipe.ingredients.forEach { ingredient ->
+                        IngredientRow(
+                            quantity = ingredient.quantity,
+                            name = ingredient.name,
+                        )
+                    }
+                }
                 RecipeDetailSection(
                     heading = stringResource(R.string.recipe_instructions),
-                    lines = recipe.steps.map { it.asString() },
-                )
+                    itemSpacing = SpacingMedium,
+                ) {
+                    recipe.steps.forEach { step ->
+                        RecipeStepRow(
+                            number = step.number,
+                            text = step.text,
+                        )
+                    }
+                }
             }
         }
     }
@@ -209,27 +226,28 @@ private fun RecipeDetailContent(
 @Composable
 private fun RecipeDetailSection(
     heading: String,
-    lines: List<String>,
+    itemSpacing: Dp,
+    content: @Composable () -> Unit,
 ) {
-    Column(verticalArrangement = Arrangement.spacedBy(SpacingSmall)) {
+    Column(
+        modifier = Modifier.padding(top = SpacingSmall),
+        verticalArrangement = Arrangement.spacedBy(SpacingMedium),
+    ) {
         SectionHeading(
             text = heading,
-            modifier = Modifier.padding(top = SpacingSmall),
+            style = MaterialTheme.typography.titleLarge,
         )
-        lines.forEach { line ->
-            Text(
-                text = line,
-                style = MaterialTheme.typography.bodyLarge,
-            )
+        Column(verticalArrangement = Arrangement.spacedBy(itemSpacing)) {
+            content()
         }
     }
 }
 
 @ScreenPreviews
 @Composable
-private fun RecipeDetailScreenPreview() {
+internal fun RecipeDetailScreenPreview() {
     RecipeDetailScreen(
-        state = RecipeDetailState(recipe = sampleRecipeDetail, isLoading = false),
+        state = RecipeDetailState(recipe = sampleRecipeDetail, isLoading = false, isSaved = true),
         showBack = true,
         onAction = {},
     )
@@ -239,7 +257,7 @@ private fun RecipeDetailScreenPreview() {
 @Composable
 private fun RecipeDetailScreenLongRecipePreview() {
     RecipeDetailScreen(
-        state = RecipeDetailState(recipe = sampleLongRecipeDetail, isLoading = false, isSaved = true),
+        state = RecipeDetailState(recipe = sampleLongRecipeDetail, isLoading = false),
         showBack = true,
         onAction = {},
     )

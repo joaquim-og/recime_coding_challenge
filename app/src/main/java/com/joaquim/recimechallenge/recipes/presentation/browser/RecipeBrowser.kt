@@ -104,7 +104,7 @@ private fun RecipeDetailPlaceholder() {
 @OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @ScreenPreviews
 @Composable
-private fun RecipeBrowserLayoutPreview() {
+internal fun RecipeBrowserLayoutPreview() {
     val selectedRecipe = sampleRecipes.first()
     RecipeBrowserLayout(
         navigator = rememberListDetailPaneScaffoldNavigator<String>(),
@@ -123,5 +123,21 @@ private fun RecipeBrowserLayoutPreview() {
                 onAction = {},
             )
         },
+    )
+}
+
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
+@ScreenPreviews
+@Composable
+internal fun RecipeBrowserLayoutNothingSelectedPreview() {
+    RecipeBrowserLayout(
+        navigator = rememberListDetailPaneScaffoldNavigator<String>(),
+        listPane = {
+            RecipeListScreen(
+                state = RecipeListState().withResults(sampleRecipes, RecipeQuery()),
+                onAction = {},
+            )
+        },
+        detailPane = { RecipeDetailPlaceholder() },
     )
 }

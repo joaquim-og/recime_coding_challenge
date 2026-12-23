@@ -16,5 +16,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Lint
         run: ./gradlew ktlintCheck
-      - name: Build and test
-        run: ./gradlew assembleDebug testDebugUnitTest
+      - name: Build, test and verify snapshots
+        run: ./gradlew assembleDebug testDebugUnitTest verifyRoborazziDebug
+      - name: Upload snapshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: snapshot-diffs
+          path: app/build/outputs/roborazzi

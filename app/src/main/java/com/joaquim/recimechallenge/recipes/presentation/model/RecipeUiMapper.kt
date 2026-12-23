@@ -22,6 +22,6 @@ fun Recipe.toRecipeDetailUi(): RecipeDetailUi = RecipeDetailUi(
     imageDescription = imageUrl?.let { UiText.StringResource(R.string.recipe_photo_description, listOf(title)) },
     servingsLabel = UiText.StringResource(R.string.recipe_serves, listOf(servings)),
     dietaryLabels = dietaryAttributes.map { it.label() },
-    ingredients = ingredients.map { UiText.StringResource(R.string.recipe_ingredient_line, listOf(it.quantity, it.name)) },
-    steps = instructions.mapIndexed { index, step -> UiText.StringResource(R.string.recipe_step, listOf(index + 1, step)) },
+    ingredients = ingredients.map { IngredientUi(quantity = it.quantity, name = it.name) },
+    steps = instructions.mapIndexed { index, step -> RecipeStepUi(number = (index + 1).toString(), text = step) },
 )

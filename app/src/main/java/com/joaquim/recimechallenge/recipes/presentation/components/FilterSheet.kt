@@ -175,7 +175,7 @@ fun FilterSheetContent(
 
 @ScreenPreviews
 @Composable
-private fun FilterSheetContentPreview() {
+internal fun FilterSheetContentPreview() {
     FilterSheetContent(
         filters = sampleFilters,
         savedOnly = true,

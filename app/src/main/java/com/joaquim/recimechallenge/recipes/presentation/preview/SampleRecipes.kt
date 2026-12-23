@@ -30,6 +30,8 @@ internal val sampleRecipes = listOf(
         ingredients = listOf(
             Ingredient(name = "cherry tomatoes", quantity = "600 g"),
             Ingredient(name = "white beans", quantity = "2 tins"),
+            Ingredient(name = "garlic", quantity = "4 cloves"),
+            Ingredient(name = "lemon", quantity = "1"),
         ),
         instructions = listOf("Roast the tomatoes.", "Simmer with the beans."),
         dietaryAttributes = setOf(DietaryAttribute.VEGETARIAN, DietaryAttribute.VEGAN, DietaryAttribute.DAIRY_FREE),

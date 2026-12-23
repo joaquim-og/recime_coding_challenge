@@ -6,6 +6,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import com.joaquim.recimechallenge.core.designsystem.preview.ComponentPreviews
 import com.joaquim.recimechallenge.core.designsystem.preview.PREVIEW_LABEL
 
@@ -13,11 +14,12 @@ import com.joaquim.recimechallenge.core.designsystem.preview.PREVIEW_LABEL
 fun SectionHeading(
     text: String,
     modifier: Modifier = Modifier,
+    style: TextStyle = MaterialTheme.typography.titleMedium,
 ) {
     Text(
         text = text,
         modifier = modifier.semantics { heading() },
-        style = MaterialTheme.typography.titleMedium,
+        style = style,
     )
 }
 

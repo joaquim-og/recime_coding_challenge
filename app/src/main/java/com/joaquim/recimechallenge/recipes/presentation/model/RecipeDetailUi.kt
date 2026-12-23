@@ -10,6 +10,6 @@ data class RecipeDetailUi(
     val imageDescription: UiText?,
     val servingsLabel: UiText,
     val dietaryLabels: List<UiText>,
-    val ingredients: List<UiText>,
-    val steps: List<UiText>,
+    val ingredients: List<IngredientUi>,
+    val steps: List<RecipeStepUi>,
 )

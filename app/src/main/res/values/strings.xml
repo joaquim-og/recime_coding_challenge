@@ -66,9 +66,7 @@
     <string name="recipe_not_found_body">This recipe isn\'t available anymore.</string>
     <string name="recipe_photo_description">Photo of %s</string>
     <string name="recipe_ingredients">Ingredients</string>
-    <string name="recipe_ingredient_line">%1$s %2$s</string>
     <string name="recipe_instructions">Instructions</string>
-    <string name="recipe_step">%1$d. %2$s</string>
     <string name="recipe_save">Save recipe</string>
     <string name="recipe_remove_saved">Remove from saved</string>
     <string name="recipe_saved">Saved</string>

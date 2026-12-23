@@ -2,7 +2,9 @@ package com.joaquim.recimechallenge.testdata
 
 import com.joaquim.recimechallenge.R
 import com.joaquim.recimechallenge.core.presentation.UiText
+import com.joaquim.recimechallenge.recipes.presentation.model.IngredientUi
 import com.joaquim.recimechallenge.recipes.presentation.model.RecipeDetailUi
+import com.joaquim.recimechallenge.recipes.presentation.model.RecipeStepUi
 
 val shakshukaDetail =
     RecipeDetailUi(
@@ -13,12 +15,10 @@ val shakshukaDetail =
         imageDescription = null,
         servingsLabel = UiText.StringResource(R.string.recipe_serves, listOf(shakshuka.servings)),
         dietaryLabels = shakshukaCard.dietaryLabels,
-        ingredients = shakshuka.ingredients.map {
-            UiText.StringResource(R.string.recipe_ingredient_line, listOf(it.quantity, it.name))
-        },
+        ingredients = shakshuka.ingredients.map { IngredientUi(quantity = it.quantity, name = it.name) },
         steps = listOf(
-            UiText.StringResource(R.string.recipe_step, listOf(1, shakshuka.instructions.first())),
-            UiText.StringResource(R.string.recipe_step, listOf(2, shakshuka.instructions.last())),
+            RecipeStepUi(number = "1", text = shakshuka.instructions.first()),
+            RecipeStepUi(number = "2", text = shakshuka.instructions.last()),
         ),
     )
 
@@ -34,8 +34,6 @@ val roastChickenDetail =
             UiText.StringResource(R.string.dietary_gluten_free),
             UiText.StringResource(R.string.dietary_dairy_free),
         ),
-        ingredients = listOf(wholeChicken, garlicCloves, lemon).map {
-            UiText.StringResource(R.string.recipe_ingredient_line, listOf(it.quantity, it.name))
-        },
-        steps = listOf(UiText.StringResource(R.string.recipe_step, listOf(1, roastChicken.instructions.first()))),
+        ingredients = listOf(wholeChicken, garlicCloves, lemon).map { IngredientUi(quantity = it.quantity, name = it.name) },
+        steps = listOf(RecipeStepUi(number = "1", text = roastChicken.instructions.first())),
     )
